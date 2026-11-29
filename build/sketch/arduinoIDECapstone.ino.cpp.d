@@ -193,4 +193,5 @@
  /home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/imu_regs.h \
  /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/crash.h \
  /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/battery.h \
- /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/state_setup.h
+ /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/state_setup.h \
+ /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/sd_card.h

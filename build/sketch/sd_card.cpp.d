@@ -1,19 +1,9 @@
-/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/core/esp32-hal-ledc.c.o: \
- /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-ledc.c \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/include/soc/soc_caps.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/qio_qspi/include/sdkconfig.h \
- /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal.h \
+/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/sd_card.cpp.o: \
+ /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/sd_card.cpp \
+ /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/sd_card.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/Arduino.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/newlib/platform_include/stdio.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_system/include/esp_system.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_err.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_attr.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_bit_defs.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_idf_version.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_sleep.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/hal/include/hal/touch_sensor_legacy_types.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/hal/include/hal/gpio_types.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/include/soc/gpio_num.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp_arduino_version.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/freertos/config/include/freertos/FreeRTOSConfig.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/freertos/config/xtensa/include/freertos/FreeRTOSConfig_arch.h \
@@ -39,10 +29,15 @@
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/xtensa/include/xtensa/xtruntime.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_hw_support/include/spinlock.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_cpu.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/include/soc/soc_caps.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/xtensa/include/xtensa_api.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/xtensa/include/xt_utils.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/xtensa/esp32/include/xtensa/config/extreg.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_bit_defs.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_attr.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_intr_alloc.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_err.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_intr_types.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_system/include/esp_private/crosscore_int.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_macros.h \
@@ -57,6 +52,8 @@
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/heap/include/multi_heap.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_rom/include/esp_rom_sys.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/include/soc/reset_reasons.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_system/include/esp_system.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_idf_version.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portbenchmark.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_timer/include/esp_timer.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_etm.h \
@@ -73,6 +70,17 @@
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/stream_buffer.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/event_groups.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/timers.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp8266-compat.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/register/soc/gpio_reg.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/stdlib_noniso.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/binary.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/extra_attr.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/variants/esp32/pins_arduino.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_sleep.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/hal/include/hal/touch_sensor_legacy_types.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/hal/include/hal/gpio_types.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/include/soc/gpio_num.h \
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-log.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_rom/esp32/include/esp32/rom/ets_sys.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/log/include/esp_log.h \
@@ -94,7 +102,6 @@
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/hal/include/hal/uart_types.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/include/soc/clk_tree_defs.h \
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-gpio.h \
- /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/variants/esp32/pins_arduino.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_driver_gpio/include/driver/gpio.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_rom/include/esp_rom_gpio.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/include/soc/gpio_pins.h \
@@ -122,11 +129,65 @@
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-rgb-led.h \
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-cpu.h \
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-hosted.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_driver_ledc/include/driver/ledc.h \
- /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-periman.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/hal/esp32/include/hal/ledc_ll.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/include/soc/ledc_periph.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/register/soc/ledc_reg.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/register/soc/ledc_struct.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/register/soc/dport_reg.h \
- /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/include/soc/dport_access.h
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/WCharacter.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/newlib/platform_include/ctype.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/WString.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/pgmspace.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/Stream.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/Print.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/Printable.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/IPAddress.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/ip_addr.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/opt.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/port/include/lwipopts.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/newlib/platform_include/sys/fcntl.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/newlib/platform_include/sys/ioctl.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/newlib/platform_include/sys/poll.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_system/include/esp_task.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_random.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/port/include/sntp/sntp_get_set_time.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/port/include/sockets_ext.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/port/freertos/include/arch/sys_arch.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/debug.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/arch.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/arch/cc.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/def.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/ip4_addr.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/ip6_addr.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/def.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/ip6_zone.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_netif/include/esp_netif_ip_addr.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/Client.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/Server.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/Udp.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/HardwareSerial.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/HWCDC.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/USBCDC.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/Esp.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_partition/include/esp_partition.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_hw_support/include/hal/cpu_hal.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_hw_support/include/hal/cpu_ll.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/freertos_stats.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/io_pin_remap.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/Arduino.h \
+ /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/config.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/Wire/src/Wire.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-log.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/HardwareI2C.h \
+ /home/carsonpalmer/Arduino/libraries/STM32duino_ISM330DLC/src/ISM330DLCSensor.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/SPI/src/SPI.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-spi.h \
+ /home/carsonpalmer/Arduino/libraries/STM32duino_ISM330DLC/src/ISM330DLC_ACC_GYRO_Driver.h \
+ /home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/imu_regs.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/BluetoothSerial/src/BluetoothSerial.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/bt/host/bluedroid/api/include/api/esp_gap_bt_api.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/bt/host/bluedroid/api/include/api/esp_bt_defs.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/bt/host/bluedroid/api/include/api/esp_spp_api.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/BluetoothSerial/src/BTScan.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/Print.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/BluetoothSerial/src/BTAddress.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/BluetoothSerial/src/BTAdvertisedDevice.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/SD/src/SD.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/FS/src/FS.h \
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/SD/src/sd_defines.h

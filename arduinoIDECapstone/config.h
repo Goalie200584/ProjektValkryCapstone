@@ -32,6 +32,8 @@
 #define lowBattery 3200 // about 3.2 volts
 #define deadBattery 3000 // about 3 volts
 
+#define CS_PIN 5
+
 const int two_second_length = frequency * 2;
 const int five_second_length = frequency * 5;
 
@@ -62,6 +64,7 @@ extern uint32_t crash_times[five_second_length];
 extern int crashIDX;
 
 extern int16_t current_accelerometer;
+extern int16_t current_gyroscope;
 
 extern int16_t history_accelerometer[two_second_length]; // For the 2 seconds of history BEFORE the crash 
 extern int16_t history_gyroscope[two_second_length];
@@ -86,10 +89,6 @@ namespace config{
     float power_of(float number, int power);
     int32_t standardize_xyz(int32_t values[3]);
     void initializeSD(bool isSD = false);
-    void crash_data_to_SD( // Writes crash data to SD card from memory 
-        int16_t history_accel[two_second_length], int16_t history_gyro[two_second_length], uint32_t hisory_times[two_second_length],
-        int16_t accel[five_second_length], int16_t gyro[five_second_length], uint32_t times[five_second_length]
-    );
     void buttonDecision();
 }
 

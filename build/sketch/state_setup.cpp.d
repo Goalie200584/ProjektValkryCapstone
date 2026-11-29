@@ -190,4 +190,5 @@
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/BluetoothSerial/src/BTAdvertisedDevice.h \
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/SD/src/SD.h \
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/FS/src/FS.h \
- /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/SD/src/sd_defines.h
+ /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/SD/src/sd_defines.h \
+ /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/sd_card.h

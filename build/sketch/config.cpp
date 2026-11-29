@@ -70,36 +70,7 @@ namespace config{
         file.close();
     }
 
-    void crash_data_to_SD( // Writes crash data to SD card from memory 
-        int16_t history_accel[two_second_length], int16_t history_gyro[two_second_length], uint32_t hisory_times[two_second_length],
-        int16_t accel[five_second_length], int16_t gyro[five_second_length], uint32_t times[five_second_length]
-    ){
-
-            if (!isSDCard){
-            return;
-            }
-            File file = SD.open(crashFile, FILE_WRITE);
-            file.println("accelerometer(mg's),gyroscope(dps),time(us)");
-
-            for (int k = 0; k < two_second_length; k++){
-            int slot = (idx + 1 + k) % two_second_length;
-            file.print(history_accelerometer[slot]);
-            file.print(",");
-            file.print(history_gyroscope[slot]);
-            file.print(",");
-            file.println(history_times[slot]);
-            }
-
-            for(i = 0; i < crashIDX; i++){
-            file.print(accel[i]);
-            file.print(",");
-            file.print(gyro[i]);
-            file.print(",");
-            file.println(times[i]);
-            }
-
-            file.close();
-        }
+    
 
     void buttonDecision(){
         int taps = 0;
