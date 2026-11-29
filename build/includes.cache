@@ -424,6 +424,66 @@
   },
   {
     "compile": {
+      "source_path": "/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/battery.cpp",
+      "depfile_path": "/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/battery.cpp.libsdetect.d"
+    },
+    "compile_task": {
+      "args": [
+        "/home/carsonpalmer/.arduino15/packages/esp32/tools/esp-x32/2601/bin/xtensa-esp32-elf-g++",
+        "-c",
+        "@/home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/flags/cpp_flags",
+        "-w",
+        "-Os",
+        "-Werror=return-type",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DF_CPU=240000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_ESP32_DEV",
+        "-DARDUINO_ARCH_ESP32",
+        "-DARDUINO_BOARD=\"ESP32_DEV\"",
+        "-DARDUINO_VARIANT=\"esp32\"",
+        "-DARDUINO_PARTITION_huge_app",
+        "-DARDUINO_HOST_OS=\"linux\"",
+        "-DARDUINO_FQBN=\"esp32:esp32:esp32:JTAGAdapter=default,PSRAM=disabled,PartitionScheme=huge_app,CPUFreq=240,FlashMode=qio,FlashFreq=80,FlashSize=4M,UploadSpeed=921600,LoopCore=1,EventsCore=1,DebugLevel=none,EraseFlash=none,ZigbeeMode=default\"",
+        "-DESP32=ESP32",
+        "-DCORE_DEBUG_LEVEL=0",
+        "-DARDUINO_RUNNING_CORE=1",
+        "-DARDUINO_EVENT_RUNNING_CORE=1",
+        "-DARDUINO_USB_CDC_ON_BOOT=0",
+        "@/home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/flags/defines",
+        "-I/home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone",
+        "-iprefix",
+        "/home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/",
+        "@/home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/flags/includes",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/qio_qspi/include",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/variants/esp32",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/Wire/src",
+        "-I/home/carsonpalmer/Arduino/libraries/STM32duino_ISM330DLC/src",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/SPI/src",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/BluetoothSerial/src",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/SD/src",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/FS/src",
+        "@/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/build_opt.h",
+        "@/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/file_opts",
+        "/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/battery.cpp",
+        "-o",
+        "/dev/null",
+        "-MMD",
+        "-MF",
+        "/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/battery.cpp.libsdetect.d"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  },
+  {
+    "compile": {
       "source_path": "/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/config.cpp",
       "depfile_path": "/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/config.cpp.libsdetect.d"
     },
@@ -596,6 +656,66 @@
         "-MMD",
         "-MF",
         "/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/imu_regs.cpp.libsdetect.d"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  },
+  {
+    "compile": {
+      "source_path": "/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/state_setup.cpp",
+      "depfile_path": "/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/state_setup.cpp.libsdetect.d"
+    },
+    "compile_task": {
+      "args": [
+        "/home/carsonpalmer/.arduino15/packages/esp32/tools/esp-x32/2601/bin/xtensa-esp32-elf-g++",
+        "-c",
+        "@/home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/flags/cpp_flags",
+        "-w",
+        "-Os",
+        "-Werror=return-type",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DF_CPU=240000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_ESP32_DEV",
+        "-DARDUINO_ARCH_ESP32",
+        "-DARDUINO_BOARD=\"ESP32_DEV\"",
+        "-DARDUINO_VARIANT=\"esp32\"",
+        "-DARDUINO_PARTITION_huge_app",
+        "-DARDUINO_HOST_OS=\"linux\"",
+        "-DARDUINO_FQBN=\"esp32:esp32:esp32:JTAGAdapter=default,PSRAM=disabled,PartitionScheme=huge_app,CPUFreq=240,FlashMode=qio,FlashFreq=80,FlashSize=4M,UploadSpeed=921600,LoopCore=1,EventsCore=1,DebugLevel=none,EraseFlash=none,ZigbeeMode=default\"",
+        "-DESP32=ESP32",
+        "-DCORE_DEBUG_LEVEL=0",
+        "-DARDUINO_RUNNING_CORE=1",
+        "-DARDUINO_EVENT_RUNNING_CORE=1",
+        "-DARDUINO_USB_CDC_ON_BOOT=0",
+        "@/home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/flags/defines",
+        "-I/home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone",
+        "-iprefix",
+        "/home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/",
+        "@/home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/flags/includes",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/qio_qspi/include",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/variants/esp32",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/Wire/src",
+        "-I/home/carsonpalmer/Arduino/libraries/STM32duino_ISM330DLC/src",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/SPI/src",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/BluetoothSerial/src",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/SD/src",
+        "-I/home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/FS/src",
+        "@/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/build_opt.h",
+        "@/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/file_opts",
+        "/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/state_setup.cpp",
+        "-o",
+        "/dev/null",
+        "-MMD",
+        "-MF",
+        "/home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/state_setup.cpp.libsdetect.d"
       ]
     }
   },

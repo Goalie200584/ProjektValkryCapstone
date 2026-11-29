@@ -1,6 +1,7 @@
 #ifndef BATTERY_H
 #define BATTERY_H
 #include "config.h"
+#include <Arduino.h>
 
 namespace battery{
     void check_battery();

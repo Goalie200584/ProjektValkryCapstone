@@ -39,6 +39,15 @@ int largestAccel_idx;
 
 bool canCrash = true;
 
+uint32_t lastBatteryCheck = 0;
+uint32_t timeSinceBatteryCheck = 0;
+
+bool CRITICAL_SHUTDOWN = 0;
+
+int state = 0;
+int lastState = 0;
+bool changeState = false;
+
 
 namespace config{
     float power_of(float number, int power){ // raises number to certain power
@@ -91,5 +100,32 @@ namespace config{
 
             file.close();
         }
+
+    void buttonDecision(){
+        int taps = 0;
+        bool tapping = true;
+        int currentTimePressed = millis();
+
+        while(millis() - currentTimePressed < 2000){// stalls for 2 seconds to count taps of button
+
+            if (digitalRead(cancelPin) == 1 && tapping){ // if button not pressed and release button
+                taps++; //  add to tap count
+                tapping = false; // flag button holding has stopped
+            }
+            else if (!tapping && digitalRead(cancelPin) == 0){ // if button pressed and transitioning from not pushing button
+                tapping = true; // flag that button holding has started
+            }
+            delay(20);
+
+        }
+
+        if (taps == 2){
+            state = 1;
+        }
+        else if (digitalRead(cancelPin) == 0 && taps == 0){
+            state = 2;
+        }
+        Serial.println(taps);
+}
             
 }

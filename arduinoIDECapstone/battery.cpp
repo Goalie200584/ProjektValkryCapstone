@@ -1,5 +1,4 @@
 #include "battery.h"
-#include <Arduino.h>
 
 namespace battery{
     void check_battery(){

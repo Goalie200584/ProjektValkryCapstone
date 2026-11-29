@@ -1,4 +1,5 @@
-#pragma once
+#ifndef IMU_REGS_H
+#define IMU_REGS_H
 #include <Arduino.h>
 #include <Wire.h>
 
@@ -23,3 +24,5 @@ namespace imu{
     bool readReg(TwoWire &bus, uint8_t reg, uint8_t &value);
     bool setRegister(TwoWire &bus, uint8_t writeAddress, uint8_t odrBits, uint8_t fsBits);
 }
+
+#endif

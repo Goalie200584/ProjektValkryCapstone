@@ -26,7 +26,6 @@
 #define redBatteryLED 16
 
 #define batteryLevelPin 35
-#define cancelButtonPin -1  
 
 #define highBattery 4000 // about 4 volts
 #define mediumBattery 3500 // about 3.5 volts
@@ -79,6 +78,10 @@ extern uint32_t timeSinceBatteryCheck;
 
 extern bool CRITICAL_SHUTDOWN;
 
+extern int state;
+extern int lastState;
+extern bool changeState;
+
 namespace config{
     float power_of(float number, int power);
     int32_t standardize_xyz(int32_t values[3]);
@@ -87,6 +90,7 @@ namespace config{
         int16_t history_accel[two_second_length], int16_t history_gyro[two_second_length], uint32_t hisory_times[two_second_length],
         int16_t accel[five_second_length], int16_t gyro[five_second_length], uint32_t times[five_second_length]
     );
+    void buttonDecision();
 }
 
 #endif

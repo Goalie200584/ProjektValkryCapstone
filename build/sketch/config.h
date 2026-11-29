@@ -27,11 +27,11 @@
 #define redBatteryLED 16
 
 #define batteryLevelPin 35
-#define cancelButtonPin -1  
 
-#define highBattery 3800 // about 3.8 volts
-#define mediumBattery 3400 // about 3.4 volts
-#define lowBattery 3000 // about 3 volts
+#define highBattery 4000 // about 4 volts
+#define mediumBattery 3500 // about 3.5 volts
+#define lowBattery 3200 // about 3.2 volts
+#define deadBattery 3000 // about 3 volts
 
 const int two_second_length = frequency * 2;
 const int five_second_length = frequency * 5;
@@ -74,6 +74,15 @@ extern int largestAccel_idx;
 
 extern bool canCrash;
 
+extern uint32_t lastBatteryCheck;
+extern uint32_t timeSinceBatteryCheck;
+
+extern bool CRITICAL_SHUTDOWN;
+
+extern int state;
+extern int lastState;
+extern bool changeState;
+
 namespace config{
     float power_of(float number, int power);
     int32_t standardize_xyz(int32_t values[3]);
@@ -82,6 +91,7 @@ namespace config{
         int16_t history_accel[two_second_length], int16_t history_gyro[two_second_length], uint32_t hisory_times[two_second_length],
         int16_t accel[five_second_length], int16_t gyro[five_second_length], uint32_t times[five_second_length]
     );
+    void buttonDecision();
 }
 
 #endif

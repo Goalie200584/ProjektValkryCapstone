@@ -177,7 +177,6 @@
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/SPI/src/SPI.h \
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-spi.h \
  /home/carsonpalmer/Arduino/libraries/STM32duino_ISM330DLC/src/ISM330DLC_ACC_GYRO_Driver.h \
- /home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/imu_regs.h \
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/BluetoothSerial/src/BluetoothSerial.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/bt/host/bluedroid/api/include/api/esp_gap_bt_api.h \
  /home/carsonpalmer/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/bt/host/bluedroid/api/include/api/esp_bt_defs.h \
@@ -189,6 +188,9 @@
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/SD/src/SD.h \
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/FS/src/FS.h \
  /home/carsonpalmer/.arduino15/packages/esp32/hardware/esp32/3.3.12/libraries/SD/src/sd_defines.h \
- /home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/config.h \
- /home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/crash.h \
- /home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/config.h
+ /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/imu_regs.h \
+ /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/config.h \
+ /home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/imu_regs.h \
+ /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/crash.h \
+ /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/battery.h \
+ /home/carsonpalmer/Desktop/ProjektValkryCapstone/build/sketch/state_setup.h
