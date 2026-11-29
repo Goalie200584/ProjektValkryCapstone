@@ -1,6 +1,7 @@
-#pragma once
+#ifndef CRASH_H
+#define CRASH_H
 #include <Arduino.h>
-#include <config.h>
+#include "config.h"
 
 namespace crash_detection {
 
@@ -12,3 +13,5 @@ namespace crash_detection {
         int largestAccelIDX, int crashIDX
     );
 }
+
+#endif

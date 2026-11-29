@@ -1,5 +1,4 @@
 #include <crash.h>
-#include <config.h>
 
 namespace crash_detection{
 
@@ -70,10 +69,12 @@ namespace crash_detection{
             currentTime = times[i]; // and times
 
             timeSinceLast = (currentTime - times[i-1]) / 1000000.0f; // finds time elapsed since last sample in seconds
-
-            degreesRotated = degreesRotated + (currentGyro * timeSinceLast); 
-
             ifStill = is_still(currentAccel, still_low_limit, still_high_limit, gyro[i], GYRO_LIMIT);
+            if (!ifStill){
+                degreesRotated = degreesRotated + (currentGyro * timeSinceLast); 
+            }
+
+            
             
             if (!stationary && ifStill){ // catches any inital moment that appears to be still
                 firstStillIDX = i;
