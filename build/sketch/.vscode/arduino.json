@@ -1,8 +1,0 @@
-#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/.vscode/arduino.json"
-{
-    "port": "/dev/ttyUSB0",
-    "board": "esp32:esp32:esp32",
-    "sketch": "ProjektValkryCapstone.ino",
-    "output": "build",
-    "configuration": "JTAGAdapter=default,PSRAM=disabled,PartitionScheme=huge_app,CPUFreq=240,FlashMode=qio,FlashFreq=80,FlashSize=4M,UploadSpeed=460800,LoopCore=1,EventsCore=1,DebugLevel=none,EraseFlash=none,ZigbeeMode=default"
-}
