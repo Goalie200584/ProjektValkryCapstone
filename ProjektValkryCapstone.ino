@@ -1,6 +1,3 @@
-#include <Arduino.h>
-#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/arduinoIDECapstone.ino"
-//Test Script using ESP32 DEVBOARD
 #include <Wire.h>
 #include <ISM330DLCSensor.h>
 #include <BluetoothSerial.h>

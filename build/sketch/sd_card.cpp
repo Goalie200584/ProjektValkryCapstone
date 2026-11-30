@@ -1,4 +1,4 @@
-#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/sd_card.cpp"
+#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/sd_card.cpp"
 #include "sd_card.h"
 
 

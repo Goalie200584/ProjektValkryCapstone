@@ -1,4 +1,4 @@
-#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/config.h"
+#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/config.h"
 #ifndef CONFIG_H
 #define CONFIG_H
 #include <Arduino.h>

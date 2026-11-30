@@ -178,7 +178,7 @@ config.o: \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/libraries/SPI/src/SPI.h \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/esp32-hal-spi.h \
  /home/linuxhacker/Arduino/libraries/STM32duino_ISM330DLC/src/ISM330DLC_ACC_GYRO_Driver.h \
- /home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/imu_regs.h \
+ /home/linuxhacker/Desktop/ProjektValkryCapstone/imu_regs.h \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/libraries/BluetoothSerial/src/BluetoothSerial.h \
  /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/bt/host/bluedroid/api/include/api/esp_gap_bt_api.h \
  /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/bt/host/bluedroid/api/include/api/esp_bt_defs.h \

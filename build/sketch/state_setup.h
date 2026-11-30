@@ -1,4 +1,4 @@
-#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/state_setup.h"
+#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/state_setup.h"
 #ifndef STATE_H
 #define STATE_H
 #include <Arduino.h>

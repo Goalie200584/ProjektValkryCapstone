@@ -1,6 +1,6 @@
 /home/linuxhacker/Desktop/ProjektValkryCapstone/build/sketch/crash.cpp.o: \
  /home/linuxhacker/Desktop/ProjektValkryCapstone/build/sketch/crash.cpp \
- /home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/crash.h \
+ /home/linuxhacker/Desktop/ProjektValkryCapstone/crash.h \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/Arduino.h \
  /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/newlib/platform_include/stdio.h \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/esp_arduino_version.h \
@@ -170,7 +170,7 @@
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/freertos_stats.h \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/io_pin_remap.h \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/Arduino.h \
- /home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/config.h \
+ /home/linuxhacker/Desktop/ProjektValkryCapstone/config.h \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/libraries/Wire/src/Wire.h \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/esp32-hal.h \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/esp32-hal-log.h \
@@ -179,7 +179,7 @@
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/libraries/SPI/src/SPI.h \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/esp32-hal-spi.h \
  /home/linuxhacker/Arduino/libraries/STM32duino_ISM330DLC/src/ISM330DLC_ACC_GYRO_Driver.h \
- /home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/imu_regs.h \
+ /home/linuxhacker/Desktop/ProjektValkryCapstone/imu_regs.h \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/libraries/BluetoothSerial/src/BluetoothSerial.h \
  /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/bt/host/bluedroid/api/include/api/esp_gap_bt_api.h \
  /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/bt/host/bluedroid/api/include/api/esp_bt_defs.h \

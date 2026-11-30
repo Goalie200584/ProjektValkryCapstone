@@ -1,4 +1,4 @@
-#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/state_setup.cpp"
+#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/state_setup.cpp"
 #include "state_setup.h"
 static uint32_t ledTime;
 namespace states{
@@ -21,9 +21,13 @@ namespace states{
         for (l = 0; l < std::size(gyroscope); l++){ // sets everything in accelrometer to 0
             gyroscope[l] = 0;
         }
-        if (!imu::setRegister(bus, imu::CNTRL1_XL, imu::ODR_XL_833HZ, imu::FS_XL_16G)) {
+        if (
+            !imu::setRegister(bus, imu::CNTRL1_XL, imu::XL_ODR833HZ_FS16G)){
             Serial.println("Accel config failed");
         } 
+        if (!imu::setRegister(bus, imu::CNTRL2_G, imu::G_ODR833HZ_FS2000DPS)){
+            Serial.println("Gyro config failed");
+        }
         
       
        

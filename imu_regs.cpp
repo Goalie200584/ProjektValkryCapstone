@@ -17,15 +17,14 @@ namespace imu {
         value = bus.read();
       return true;
     }
-    bool setRegister(TwoWire &bus, uint8_t writeAddress, uint8_t odrBits, uint8_t fsBits) {
-    uint8_t value = (odrBits << 4) | (fsBits << 2); 
 
-    if (!writeReg(bus, writeAddress, value)) return false;
-    
-    uint8_t check = 0;
+    bool setRegister(TwoWire &bus, uint8_t writeAddress, uint8_t value) {
+      if (!writeReg(bus, writeAddress, value)) return false;
+      
+      uint8_t check = 0;
 
-    if (!readReg(bus, writeAddress, check)) return false;
-        return check == value;
+      if (!readReg(bus, writeAddress, check)) return false;
+      return check == value;
     }
 
 }

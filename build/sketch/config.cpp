@@ -1,4 +1,4 @@
-#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/config.cpp"
+#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/config.cpp"
 #include "config.h"
 
 TwoWire bus = TwoWire(1); // starts I2C
