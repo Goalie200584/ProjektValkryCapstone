@@ -24,6 +24,8 @@
 #define greenBatteryLED 14
 #define orangeBatteryLED 26
 #define redBatteryLED 16
+#define rideLED 17
+#define connLED 27
 
 #define batteryLevelPin 35
 
@@ -82,7 +84,7 @@ extern uint32_t timeSinceBatteryCheck;
 extern bool CRITICAL_SHUTDOWN;
 
 extern int state;
-extern int lastState;
+extern int prevState;
 extern bool changeState;
 
 namespace config{
@@ -90,6 +92,7 @@ namespace config{
     int32_t standardize_xyz(int32_t values[3]);
     void initializeSD(bool isSD = false);
     void buttonDecision();
+    void updateState(int currentState, int newState);
 }
 
 #endif

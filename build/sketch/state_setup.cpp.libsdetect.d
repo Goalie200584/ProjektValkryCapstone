@@ -192,4 +192,5 @@ state_setup.o: \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/libraries/FS/src/FS.h \
  /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/libraries/SD/src/sd_defines.h \
  /home/linuxhacker/Desktop/ProjektValkryCapstone/build/sketch/sd_card.h \
- /home/linuxhacker/Desktop/ProjektValkryCapstone/build/sketch/battery.h
+ /home/linuxhacker/Desktop/ProjektValkryCapstone/build/sketch/battery.h \
+ /home/linuxhacker/Desktop/ProjektValkryCapstone/build/sketch/crash.h

@@ -1,15 +1,15 @@
 #include "state_setup.h"
-
+static uint32_t ledTime;
 namespace states{
     int l;
 
+    void startBluetooth(){
+        SerialBT.begin("Projekt Valkry"); // Turns on Bluetooth Serial
+        SerialBT.setTimeout(50); // Doesn't wait long if a line has no newline 
+    }
 
     void commonSetupTasks(){ // All states use this minus deepsleep
         start_time = 0;
-
-        bus.begin(sdaPin, sclPin); // used in state RIDE
-        bus.setClock(400000); // used in state RIDE
-        
         AccGyr.begin(); 
         AccGyr.Enable_X(); 
         AccGyr.Enable_G(); 
@@ -24,12 +24,8 @@ namespace states{
             Serial.println("Accel config failed");
         } 
         
-        bus.begin(sdaPin, sclPin); // used in state RIDE
-        bus.setClock(400000); // used in state RIDE
-        
-        AccGyr.begin(); 
-        AccGyr.Enable_X(); 
-        AccGyr.Enable_G(); 
+      
+       
     }
     void commonLoopTasks(){ // All states use this minus deepsleep
         start_time = esp_timer_get_time();
@@ -66,33 +62,31 @@ namespace states{
     }
 
 
-
-    void dataSetup(){ // runs once when state = 1
-        if (!SD.begin(CS_PIN)) {
-            Serial.println("Card mount failed"); 
-            isSDCard = false;
-            state = 0;
-        }
-        else{
-            Serial.println("SD Card Mounted");
-            isSDCard = true;
-            config::initializeSD(isSDCard);
-        }
-        SerialBT.begin("Projekt Valkry"); // Turns on Bluetooth Serial
-        SerialBT.setTimeout(50); // Doesn't wait long if a line has no newline
-        
-    }
-    void dataState(bool changeState){ // runs on a loop if state = 1
-        if (changeState){
+    void dataState(int lastState){ // runs on a loop if state = 1
+        if (lastState != 1){ // if state changed
             while(digitalRead(cancelPin) == 0){
                 delay(10);
             }
             Serial.println("Entered Into Data State");
-            dataSetup();
+            config::updateState(state, state);
+            if (!SD.begin(CS_PIN)) {
+                Serial.println("Card mount failed"); 
+                isSDCard = false;
+                config::updateState(1, 0);
+            }
+            else{
+                Serial.println("SD Card Mounted");
+                isSDCard = true;
+                config::initializeSD(isSDCard);
+            }
+            if (lastState == 0){
+                startBluetooth();
+                commonSetupTasks();  
+            }
         }
         
         if (digitalRead(cancelPin) == 0){
-            state = 0;
+            config::updateState(1, 0);
         }
 
         sd_card::readingsSwitch();
@@ -126,57 +120,133 @@ namespace states{
     }
 
 
-
-    void rideSetup(){ // runs once when state = 2
-        
-
-        if (!imu::setRegister(bus, imu::CNTRL1_XL, imu::ODR_XL_833HZ, imu::FS_XL_16G)) { 
-            Serial.println("Accel config failed");
-        } 
-
-        SerialBT.begin("Projekt Valkry"); // Turns on Bluetooth Serial
-        SerialBT.setTimeout(50); // Doesn't wait long if a line has no newline 
-
-        idx = 0;
-                
-    }
-    void rideState(bool changeState){ // runs on a loop if state = 2
-        if (changeState){
+    void rideState(int lastState){ // runs on a loop if state = 2
+        if (lastState != 2){ // if states changed
             while(digitalRead(cancelPin) == 0){
                 delay(10);
             }
 
             Serial.println("Entered Into Ride State");
-            rideSetup();
+            config::updateState(state, state);
+
+            if (lastState == 0){
+                startBluetooth();
+                commonSetupTasks();      
+            }
+            digitalWrite(rideLED, HIGH);
+            idx = 0;
         }
 
+
+        if (idx >= two_second_length){
+            idx = 0;
+        }
 
         if (digitalRead(cancelPin) == 0){
-            state = 0;
+            config::updateState(2, 0);
         }
+
         commonLoopTasks();
 
-        history_accelerometer[idx] = config::standardize_xyz(accelerometer); // Standardizes acceleration to one vector
-        history_gyroscope[idx] = config::standardize_xyz(gyroscope)/1000; // Standardizes gyro to one vector
+        history_accelerometer[idx] = current_accelerometer; // Standardizes acceleration to one vector
+        history_gyroscope[idx] = current_gyroscope; // Standardizes gyro to one vector
         history_times[idx] = avg_time; 
 
         if (current_accelerometer >= accel_limit && canCrash){
             Serial.println(current_accelerometer);
             Serial.println("We have exceeded the accel_limit my friend");
-            state = 3;
+            if (largestAccel < current_accelerometer){
+                largestAccel = current_accelerometer;
+                largestAccelTime = avg_time;
+                largestAccel_idx = crashIDX;
+            }
+            config::updateState(2, 3);
+        }
+        else {
+            idx++;
         }
     }
 
 
 
-    void potentialCrashSetup(){
-
-    }
-    void potentialCrashState(bool changeState){
-        if (changeState){
+    void potentialCrashState(int lastState){
+        if (lastState != 3){
             Serial.println("Entered Into potentialCrash State");
-            potentialCrashSetup();
+            config::updateState(state, state);
+            digitalWrite(rideLED, !digitalRead(rideLED));
+            ledTime = millis();
         }
+
+        if (ledTime != 0 && millis() - ledTime >= 500){
+            digitalWrite(rideLED, !digitalRead(rideLED));
+            ledTime = 0;
+        }
+
+        commonLoopTasks();
+        if (current_accelerometer > accel_limit && canCrash){
+            Serial.println(current_accelerometer);
+            Serial.println("We have exceeded the accel limit my friend");
+            if (largestAccel < current_accelerometer){
+                largestAccel = current_accelerometer;
+                largestAccelTime = avg_time;
+                largestAccel_idx = crashIDX;
+            }
+        }
+        else if (current_accelerometer < accel_limit && canCrash){
+            canCrash = false;
+        }
+
+        if (avg_time - (largestAccelTime) < 5000000){
+            if (!(crashIDX > five_second_length - 1)){
+                crash_accelerometer[crashIDX] = config::standardize_xyz(accelerometer); // Standardizes acceleration to one vector
+                crash_gyroscope[crashIDX] = config::standardize_xyz(gyroscope)/1000; // Standardizes gyro to one vector
+                crash_times[crashIDX] = avg_time;
+                crashIDX++;
+            }
+        }    
+        /*DECISION PART OF THE CRASH TEST
+            This if statement is after the 5 seconds of a potential crash
+            this is where we analyze data from it, and determine if it is a crash or not 
+        */
+
+
+        /*
+            - Needs to identify which axis is down BEFORE the crash happens so that we can distinguish between somehow who simply 
+            stopped on a trail, vs someone who crashed then the bike stopped 
+            - Needs to measure the amount of acceleration AFTER the potentialCrash happens; if there is one or two large but less 
+            than the original value spikes then it s most likely a crash
+            - Needs to combine the detection from the one or two accelerations with gyro data, if a crash, the gyro will often be 
+            large and quick twists from the bike 
+        */
+
+        else if (avg_time - (largestAccelTime) >= 5000000){ //If 5 second window after crash is over
+            // config::crash_data_to_SD(history_accelerometer, history_gyroscope, history_times, crash_accelerometer, crash_gyroscope, crash_times); // Writes 5 secs after crash and 2 secs before to SD card
+            Serial.println("Determining if Crash Occured");
+            potentialCrash = 0;
+            crash = crash_detection::detectCrash(
+                history_accelerometer, history_gyroscope, history_times, 
+                crash_accelerometer, crash_gyroscope, crash_times, 
+                largestAccel_idx, crashIDX
+            );
+            if (crash == 1){
+                Serial.println("Crash Occured!");
+                tone(buzzerPin, 4000);
+                delay(1000);
+                noTone(buzzerPin);
+                // Send notification
+            }
+            else if (crash == 0){
+                Serial.println("Crash Did not Occur");
+            }
+            
+            largestAccel = 0;
+            largestAccelTime = 0;
+            largestAccel_idx = 0;
+            crashIDX = 0;
+            canCrash = true;
+            config::updateState(3, 2);
+        }
+        
     }  
 
     void crashSetup(){

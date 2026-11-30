@@ -46,7 +46,7 @@ uint32_t timeSinceBatteryCheck = 0;
 bool CRITICAL_SHUTDOWN = 0;
 
 int state = 0;
-int lastState = 0;
+extern int prevState = 0;
 bool changeState = false;
 
 
@@ -78,7 +78,7 @@ namespace config{
         bool tapping = true;
         int currentTimePressed = millis();
 
-        while(millis() - currentTimePressed < 2000){// stalls for 2 seconds to count taps of button
+        while(millis() - currentTimePressed < 1000){// stalls for 2 seconds to count taps of button
 
             if (digitalRead(cancelPin) == 1 && tapping){ // if button not pressed and release button
                 taps++; //  add to tap count
@@ -90,14 +90,18 @@ namespace config{
             delay(20);
 
         }
-
         if (taps == 2){
             state = 1;
         }
-        else if (digitalRead(cancelPin) == 0 && taps == 0){
+        else if (taps == 0 && tapping == true){
             state = 2;
+            digitalWrite(rideLED, HIGH);
         }
-        Serial.println(taps);
-}
+    }
+    
+    void updateState(int currentState, int newState){
+        prevState = currentState;
+        state = newState;
+    }
             
 }

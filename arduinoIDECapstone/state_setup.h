@@ -4,14 +4,16 @@
 #include "config.h"
 #include "sd_card.h"
 #include "battery.h"
+#include "crash.h"
 #include <BluetoothSerial.h>
 #include <iostream>
 #include <iterator>
 
 namespace states{
+    void startBluetooth();
     void sleepState();
-    void dataState(bool changeState);
-    void rideState(bool changeState);
-    void potentialCrashState(bool changeState);
+    void dataState(int lastState);
+    void rideState(int lastState);
+    void potentialCrashState(int lastState);
 }
 #endif
