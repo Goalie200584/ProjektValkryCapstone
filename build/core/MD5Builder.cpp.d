@@ -1,0 +1,20 @@
+/home/linuxhacker/Desktop/ProjektValkryCapstone/build/core/MD5Builder.cpp.o: \
+ /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/MD5Builder.cpp \
+ /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/HEXBuilder.h \
+ /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/WString.h \
+ /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/pgmspace.h \
+ /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/newlib/platform_include/ctype.h \
+ /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/Stream.h \
+ /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/Print.h \
+ /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/newlib/platform_include/stdio.h \
+ /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/WString.h \
+ /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/Printable.h \
+ /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/MD5Builder.h \
+ /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/esp_system/include/esp_system.h \
+ /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/esp_common/include/esp_err.h \
+ /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/esp_common/include/esp_compiler.h \
+ /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/esp_common/include/esp_attr.h \
+ /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/esp_common/include/esp_bit_defs.h \
+ /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/esp_common/include/esp_idf_version.h \
+ /home/linuxhacker/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/esp_rom/include/esp_rom_md5.h \
+ /home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32/HashBuilder.h

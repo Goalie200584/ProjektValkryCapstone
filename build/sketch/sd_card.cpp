@@ -1,11 +1,17 @@
-#line 1 "/home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/sd_card.cpp"
+#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/sd_card.cpp"
 #include "sd_card.h"
-#include "config.h"
 
-namespace SD{ 
+
+bool reading = false;
+bool writing = false;
+int dataIDX = 0;
+String filename = "data";
+String new_filename;
+
+namespace sd_card{ 
     int file_number = 0;
+
     void readingsSwitch(){
-        
         if (!SerialBT.available()) return;
 
         String cmd = SerialBT.readStringUntil('\n');
@@ -13,8 +19,8 @@ namespace SD{
         cmd.toLowerCase(); // turns to lower case
 
         if (cmd == "start"){
-            reading = 1;
-            writing = 0;
+            reading = true;
+            writing = false;
             new_filename = "/" + filename + (String)file_number + ".txt";
             file_number++;
             File file = SD.open(new_filename, FILE_WRITE);
@@ -22,9 +28,19 @@ namespace SD{
         }
         
         else if (cmd == "stop"){
-            reading = 0;
-            writing = 1;
+            reading = false;
+            writing = true;
         }
+    }
+
+    void writeToSD(int count){
+        SerialBT.println("ENTERED WRITE");
+        
+        File file = SD.open(new_filename, FILE_APPEND);
+        for (int k = 0; k < count; k++){
+            file.printf("%d,%d,%lu\n", crash_accelerometer[k], crash_gyroscope[k], (unsigned long)crash_times[k]);
+        }
+        file.close();
     }
 
     int identify_files(){

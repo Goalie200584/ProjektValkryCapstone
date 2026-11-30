@@ -1,4 +1,4 @@
-#line 1 "/home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/crash.cpp"
+#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/crash.cpp"
 #include <crash.h>
 
 namespace crash_detection{

@@ -1,4 +1,4 @@
-#line 1 "/home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/config.h"
+#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/config.h"
 #ifndef CONFIG_H
 #define CONFIG_H
 #include <Arduino.h>
@@ -65,6 +65,7 @@ extern uint32_t crash_times[five_second_length];
 extern int crashIDX;
 
 extern int16_t current_accelerometer;
+extern int16_t current_gyroscope;
 
 extern int16_t history_accelerometer[two_second_length]; // For the 2 seconds of history BEFORE the crash 
 extern int16_t history_gyroscope[two_second_length];
@@ -89,7 +90,6 @@ namespace config{
     float power_of(float number, int power);
     int32_t standardize_xyz(int32_t values[3]);
     void initializeSD(bool isSD = false);
-    
     void buttonDecision();
 }
 

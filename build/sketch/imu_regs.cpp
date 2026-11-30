@@ -1,4 +1,4 @@
-#line 1 "/home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/imu_regs.cpp"
+#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/imu_regs.cpp"
 #include "imu_regs.h"
 
 namespace imu {

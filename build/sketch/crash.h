@@ -1,4 +1,4 @@
-#line 1 "/home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/crash.h"
+#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/crash.h"
 #ifndef CRASH_H
 #define CRASH_H
 #include <Arduino.h>

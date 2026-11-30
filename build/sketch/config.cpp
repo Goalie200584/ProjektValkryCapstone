@@ -1,4 +1,4 @@
-#line 1 "/home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/config.cpp"
+#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/config.cpp"
 #include "config.h"
 
 TwoWire bus = TwoWire(1); // starts I2C
@@ -28,6 +28,7 @@ uint32_t crash_times[five_second_length];
 
 int crashIDX = 0; 
 int16_t current_accelerometer;
+int16_t current_gyroscope;
 
 int16_t history_accelerometer[two_second_length]; // For the 2 seconds of history BEFORE the crash 
 int16_t history_gyroscope[two_second_length];

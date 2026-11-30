@@ -1,4 +1,4 @@
-#line 1 "/home/carsonpalmer/Desktop/ProjektValkryCapstone/arduinoIDECapstone/imu_regs.h"
+#line 1 "/home/linuxhacker/Desktop/ProjektValkryCapstone/arduinoIDECapstone/imu_regs.h"
 #ifndef IMU_REGS_H
 #define IMU_REGS_H
 #include <Arduino.h>
