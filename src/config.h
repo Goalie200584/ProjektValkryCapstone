@@ -3,7 +3,7 @@
 #include <Arduino.h>
 #include <Wire.h>
 #include <ISM330DLCSensor.h>
-#include <imu_regs.h>
+#include "imu_regs.h"
 #include <BluetoothSerial.h>
 #include <SD.h>
 
@@ -55,7 +55,6 @@ extern int i;
 
 extern bool regSetOK;
 
-extern int potentialCrash; 
 extern int crash; 
 extern int batteryVoltage;
 extern bool isSDCard;

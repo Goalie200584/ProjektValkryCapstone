@@ -16,7 +16,6 @@ int i;
 
 bool regSetOK;
 
-int potentialCrash = 0;
 int crash = 0;
 int batteryVoltage = 0;
 bool isSDCard = false;

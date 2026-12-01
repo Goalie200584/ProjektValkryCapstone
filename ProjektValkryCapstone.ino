@@ -2,11 +2,15 @@
 #include <ISM330DLCSensor.h>
 #include <BluetoothSerial.h>
 #include <SD.h>
-#include "imu_regs.h"
-#include "config.h"
-#include "crash.h"
-#include "battery.h"
-#include "state_setup.h"
+#include "./src/imu_regs.h"
+#include "./src/config.h"
+#include "./src/crash.h"
+#include "./src/battery.h"
+#include "./src/config.h"
+#include "./src/states/sleep/sleep_state.h"
+#include "./src/states/data/data_state.h"
+#include "./src/states/ride/ride_state.h"
+#include "./src/states/potentialCrash/potentialCrash_state.h"
 
 void setup(){
   Serial.begin(115200);
@@ -46,19 +50,18 @@ void loop(){
     digitalWrite(rideLED, LOW);
   }
   
-  
   switch (state){
     case(0):
-      states::sleepState();
+      sleeps::sleepState();
       break;
     case(1):
-      states::dataState(prevState);
+      data::dataState(prevState);
       break;
     case(2):
-      states::rideState(prevState);
+      ride::rideState(prevState);
       break;
     case(3):
-      states::potentialCrashState(prevState);
+      potentialCrash::potentialCrashState(prevState);
       break;
   }
 }
