@@ -1,5 +1,6 @@
 #include "potentialCrash_state.h"
 static uint32_t ledTime;
+
 namespace potentialCrash{
     void potentialCrashState(int lastState){
         if (lastState != 3){
