@@ -62,6 +62,7 @@ namespace potentialCrash{
             );
             if (crash == 1){
                 Serial.println("Crash Occured!");
+                SerialBT.println("CRASH");
                 tone(buzzerPin, 4000);
                 delay(1000);
                 noTone(buzzerPin);
