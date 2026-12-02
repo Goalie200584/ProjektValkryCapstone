@@ -11,9 +11,10 @@ namespace ride{
 
             if (lastState == 0){
                 states::startBluetooth();
-                states::commonSetupTasks(); 
-                
+                states::commonSetupTasks();
+                states::calculateDown(); 
             }
+            
             digitalWrite(rideLED, HIGH);
             idx = 0;
         }

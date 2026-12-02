@@ -6,6 +6,7 @@ BluetoothSerial SerialBT;
 
 int32_t accelerometer[3]; // Accelerometer will hold 3 values for x y and z
 int32_t gyroscope[3]; // gyroscope will hold 3 values for x y and z
+int32_t downVectors[3];
 
 uint32_t start_time; 
 uint32_t end_time;
@@ -41,7 +42,7 @@ bool canCrash = true;
 uint32_t lastBatteryCheck = 0;
 uint32_t timeSinceBatteryCheck = 0;
 uint32_t lastConnectionCheck = 0;
-uint32_t timeSinceConnectionCheck = 0;
+uint32_t lastBuzzer = 0;
 
 bool CRITICAL_SHUTDOWN = 0;
 

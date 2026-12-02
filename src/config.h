@@ -45,6 +45,7 @@ extern BluetoothSerial SerialBT;
 
 extern int32_t accelerometer[3]; // Accelerometer will hold 3 values for x y and z
 extern int32_t gyroscope[3]; // gyroscope will hold 3 values for x y and z
+extern int32_t downVectors[3]; // Normalized Vectors to calculate if a bike is upright
 
 extern uint32_t start_time; 
 extern uint32_t end_time;
@@ -80,7 +81,7 @@ extern bool canCrash;
 extern uint32_t lastBatteryCheck;
 extern uint32_t timeSinceBatteryCheck;
 extern uint32_t lastConnectionCheck;
-extern uint32_t timeSinceConnectionCheck;
+extern uint32_t lastBuzzer;
 
 extern bool CRITICAL_SHUTDOWN;
 

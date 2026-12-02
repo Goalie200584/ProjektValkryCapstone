@@ -10,11 +10,16 @@ namespace potentialCrash{
             ledTime = millis();
         }
 
+        digitalWrite(buzzerPin, HIGH);
+        lastBuzzer = millis();
+        if (millis() - lastBuzzer >= 300){
+            digitalWrite(buzzerPin, !digitalRead(buzzerPin));
+        }
+
         if (ledTime != 0 && millis() - ledTime >= 500){
             digitalWrite(rideLED, !digitalRead(rideLED));
             ledTime = 0;
         }
-
         states::commonLoopTasks();
         if (current_accelerometer > accel_limit && canCrash){
             Serial.println(current_accelerometer);
@@ -24,6 +29,7 @@ namespace potentialCrash{
                 largestAccelTime = avg_time;
                 largestAccel_idx = crashIDX;
             }
+
         }
         else if (current_accelerometer < accel_limit && canCrash){
             canCrash = false;

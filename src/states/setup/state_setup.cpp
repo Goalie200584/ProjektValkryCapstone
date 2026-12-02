@@ -51,22 +51,21 @@ namespace states{
         }
     }
     void buttonDecision(){
-    int taps = 0;
-    bool tapping = true;
-    int currentTimePressed = millis();
+        int taps = 0;
+        bool tapping = true;
+        int currentTimePressed = millis();
 
-    while(millis() - currentTimePressed < 1000){// stalls for 1 seconds to count taps of button
+        while(millis() - currentTimePressed < 1000){// stalls for 1 seconds to count taps of button
 
-        if (digitalRead(cancelPin) == 1 && tapping){ // if button not pressed and release button
-            taps++; //  add to tap count
-            tapping = false; // flag button holding has stopped
+            if (digitalRead(cancelPin) == 1 && tapping){ // if button not pressed and release button
+                taps++; //  add to tap count
+                tapping = false; // flag button holding has stopped
+            }
+            else if (!tapping && digitalRead(cancelPin) == 0){ // if button pressed and transitioning from not pushing button
+                tapping = true; // flag that button holding has started
+            }
+            delay(20);
         }
-        else if (!tapping && digitalRead(cancelPin) == 0){ // if button pressed and transitioning from not pushing button
-            tapping = true; // flag that button holding has started
-        }
-        delay(20);
-
-    }
         if (taps == 2){
             states::updateState(0,2);
         }
@@ -75,5 +74,17 @@ namespace states{
             digitalWrite(rideLED, HIGH);
         }
     }   
-   
+    void calculateDown(){
+        int32_t accelZero[10];
+        int32_t accelOne[10];
+        int32_t accelTwo[10];
+        for (int i = 0; i < 10){
+            
+            int32_t magnitude = sqrt(accel[0] * accel[0] + accel[1] * accel[1] + accel[2] * accel[2]);
+            downVectors[0] = accel[0] / magnitude;
+            downVectors[1] = accel[1] / magnitude;
+            downVectors[2] = accel[2] / magnitude;
+        }
+    }
+    
 }

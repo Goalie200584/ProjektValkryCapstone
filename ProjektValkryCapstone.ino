@@ -49,6 +49,12 @@ void loop(){
   if (state == 0 || state == 1){
     digitalWrite(rideLED, LOW);
   }
+  if (SerialBT.hasClient()){
+    digitalWrite(connLED, HIGH);
+  }
+  else {
+    digitalWrite(connLED, LOW);
+  }
 
   switch (state){
     case(0):
