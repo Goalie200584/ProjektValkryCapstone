@@ -4,13 +4,14 @@
 #include <SD.h>
 #include "./src/imu_regs.h"
 #include "./src/config.h"
-#include "./src/crash.h"
 #include "./src/battery.h"
 #include "./src/config.h"
+#include "./src/states/potentialCrash/crash_detection.h"
 #include "./src/states/sleep/sleep_state.h"
 #include "./src/states/data/data_state.h"
 #include "./src/states/ride/ride_state.h"
 #include "./src/states/potentialCrash/potentialCrash_state.h"
+#include "./src/states/crash/crash_state.h"
 
 void setup(){
   Serial.begin(115200);
@@ -27,7 +28,6 @@ void setup(){
   pinMode(connLED, OUTPUT);
   pinMode(rideLED, OUTPUT);
   
-
   lastBatteryCheck = millis();
   battery::check_battery();
   esp_sleep_enable_ext0_wakeup((gpio_num_t)cancelPin, 0);
@@ -36,7 +36,7 @@ void setup(){
   changeState = true;
 
   if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT0){
-    config::buttonDecision();
+    states::buttonDecision();
   }
 
 }
@@ -44,12 +44,12 @@ void setup(){
 void loop(){
   if (CRITICAL_SHUTDOWN){
     // send notif to phone, that devcie is shutting down, due to battery drain
-    state = 0;
+    states::updateState(0,0);
   }
   if (state == 0 || state == 1){
     digitalWrite(rideLED, LOW);
   }
-  
+
   switch (state){
     case(0):
       sleeps::sleepState();
@@ -62,6 +62,9 @@ void loop(){
       break;
     case(3):
       potentialCrash::potentialCrashState(prevState);
+      break;
+    case(4):
+      crash::crashState(prevState);
       break;
   }
 }

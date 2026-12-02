@@ -4,7 +4,7 @@
 #include "../../config.h"
 #include "../../sd_card.h"
 #include "../../battery.h"
-#include "../../crash.h"
+#include "../potentialCrash/crash_detection.h" 
 #include "../setup/state_setup.h"
 #include <BluetoothSerial.h>
 #include <iostream>

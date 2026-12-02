@@ -7,8 +7,11 @@ namespace states{
         SerialBT.begin("Projekt Valkry"); // Turns on Bluetooth Serial
         SerialBT.setTimeout(50); // Doesn't wait long if a line has no newline 
     }
-
-    void commonSetupTasks(){ // All states use this minus deepsleep
+    void updateState(int currentState, int newState){
+        prevState = currentState;
+        state = newState;
+    }
+    void commonSetupTasks(){ // All states use this minus deepsleep and potentialCrash
         start_time = 0;
         AccGyr.begin(); 
         AccGyr.Enable_X(); 
@@ -27,11 +30,8 @@ namespace states{
         if (!imu::setRegister(bus, imu::CNTRL2_G, imu::G_ODR833HZ_FS2000DPS)){
             Serial.println("Gyro config failed");
         }
-        
-      
-       
     }
-    void commonLoopTasks(){ // All states use this minus deepsleep
+    void commonLoopTasks(){ // All states use this minus deepsleep and potentialCrash
         start_time = esp_timer_get_time();
         AccGyr.Get_X_Axes(accelerometer);
         AccGyr.Get_G_Axes(gyroscope);
@@ -45,25 +45,35 @@ namespace states{
             lastBatteryCheck = millis();
             battery::check_battery();
         }
+        if (SerialBT.hasClient() && (millis() - lastConnectionCheck) > 1000){
+            lastConnectionCheck = millis();
+            SerialBT.println("Still Awake I Promise");
+        }
     }
+    void buttonDecision(){
+    int taps = 0;
+    bool tapping = true;
+    int currentTimePressed = millis();
 
+    while(millis() - currentTimePressed < 1000){// stalls for 1 seconds to count taps of button
 
-
-
-    
-
-
-    
-
-
-
-     
-
-    void crashSetup(){
-
-    }
-    void crashState(){
+        if (digitalRead(cancelPin) == 1 && tapping){ // if button not pressed and release button
+            taps++; //  add to tap count
+            tapping = false; // flag button holding has stopped
+        }
+        else if (!tapping && digitalRead(cancelPin) == 0){ // if button pressed and transitioning from not pushing button
+            tapping = true; // flag that button holding has started
+        }
+        delay(20);
 
     }
+        if (taps == 2){
+            states::updateState(0,2);
+        }
+        else if (taps == 0 && tapping == true){
+            states::updateState(0,1);
+            digitalWrite(rideLED, HIGH);
+        }
+    }   
    
 }

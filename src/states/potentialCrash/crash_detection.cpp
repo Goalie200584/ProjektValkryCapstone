@@ -1,4 +1,4 @@
-#include "crash.h"
+#include "crash_detection.h"
 
 namespace crash_detection{
 

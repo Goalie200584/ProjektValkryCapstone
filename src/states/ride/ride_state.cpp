@@ -7,7 +7,7 @@ namespace ride{
             }
 
             Serial.println("Entered Into Ride State");
-            config::updateState(state, state);
+            states::updateState(state, state);
 
             if (lastState == 0){
                 states::startBluetooth();
@@ -24,7 +24,7 @@ namespace ride{
         }
 
         if (digitalRead(cancelPin) == 0){
-            config::updateState(2, 0);
+            states::updateState(2, 0);
         }
 
         states::commonLoopTasks();
@@ -41,7 +41,7 @@ namespace ride{
                 largestAccelTime = avg_time;
                 largestAccel_idx = crashIDX;
             }
-            config::updateState(2, 3);
+            states::updateState(2, 3);
         }
         else {
             idx++;

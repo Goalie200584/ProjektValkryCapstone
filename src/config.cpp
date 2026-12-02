@@ -16,7 +16,7 @@ int i;
 
 bool regSetOK;
 
-int crash = 0;
+int hasCrashed = 0;
 int batteryVoltage = 0;
 bool isSDCard = false;
 String crashFile = "/crashData.csv";
@@ -40,11 +40,13 @@ bool canCrash = true;
 
 uint32_t lastBatteryCheck = 0;
 uint32_t timeSinceBatteryCheck = 0;
+uint32_t lastConnectionCheck = 0;
+uint32_t timeSinceConnectionCheck = 0;
 
 bool CRITICAL_SHUTDOWN = 0;
 
 int state = 0;
-extern int prevState = 0;
+int prevState = 0;
 bool changeState = false;
 
 
@@ -68,38 +70,4 @@ namespace config{
         File file = SD.open(crashFile, FILE_WRITE);
         file.close();
     }
-
-    
-
-    void buttonDecision(){
-        int taps = 0;
-        bool tapping = true;
-        int currentTimePressed = millis();
-
-        while(millis() - currentTimePressed < 1000){// stalls for 2 seconds to count taps of button
-
-            if (digitalRead(cancelPin) == 1 && tapping){ // if button not pressed and release button
-                taps++; //  add to tap count
-                tapping = false; // flag button holding has stopped
-            }
-            else if (!tapping && digitalRead(cancelPin) == 0){ // if button pressed and transitioning from not pushing button
-                tapping = true; // flag that button holding has started
-            }
-            delay(20);
-
-        }
-        if (taps == 2){
-            state = 1;
-        }
-        else if (taps == 0 && tapping == true){
-            state = 2;
-            digitalWrite(rideLED, HIGH);
-        }
-    }
-    
-    void updateState(int currentState, int newState){
-        prevState = currentState;
-        state = newState;
-    }
-            
 }

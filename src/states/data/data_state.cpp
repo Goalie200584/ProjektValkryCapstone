@@ -6,11 +6,11 @@ namespace data{
                 delay(10);
             }
             Serial.println("Entered Into Data State");
-            config::updateState(state, state);
+            states::updateState(state, state);
             if (!SD.begin(CS_PIN)) {
                 Serial.println("Card mount failed"); 
                 isSDCard = false;
-                config::updateState(1, 0);
+                states::updateState(1, 0);
             }
             else{
                 Serial.println("SD Card Mounted");
@@ -24,7 +24,7 @@ namespace data{
         }
         
         if (digitalRead(cancelPin) == 0){
-            config::updateState(1, 0);
+            states::updateState(1, 0);
         }
 
         sd_card::readingsSwitch();

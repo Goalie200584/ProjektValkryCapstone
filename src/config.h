@@ -55,7 +55,7 @@ extern int i;
 
 extern bool regSetOK;
 
-extern int crash; 
+extern int hasCrashed; 
 extern int batteryVoltage;
 extern bool isSDCard;
 extern String crashFile;
@@ -79,6 +79,8 @@ extern bool canCrash;
 
 extern uint32_t lastBatteryCheck;
 extern uint32_t timeSinceBatteryCheck;
+extern uint32_t lastConnectionCheck;
+extern uint32_t timeSinceConnectionCheck;
 
 extern bool CRITICAL_SHUTDOWN;
 
@@ -90,8 +92,6 @@ namespace config{
     float power_of(float number, int power);
     int32_t standardize_xyz(int32_t values[3]);
     void initializeSD(bool isSD = false);
-    void buttonDecision();
-    void updateState(int currentState, int newState);
 }
 
 #endif

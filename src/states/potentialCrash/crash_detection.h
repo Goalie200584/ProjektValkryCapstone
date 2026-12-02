@@ -1,10 +1,9 @@
-#ifndef CRASH_H
-#define CRASH_H
+#ifndef CRASH_DETECTION_H
+#define CRASH_DETECTION_H
 #include <Arduino.h>
-#include "config.h"
+#include "../../config.h"
 
 namespace crash_detection {
-
     bool inside_limit(int16_t value, int low_limit, int high_limit);
     
     bool detectCrash(

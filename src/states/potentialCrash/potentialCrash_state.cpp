@@ -5,7 +5,7 @@ namespace potentialCrash{
     void potentialCrashState(int lastState){
         if (lastState != 3){
             Serial.println("Entered Into potentialCrash State");
-            config::updateState(state, state);
+            states::updateState(state, state);
             digitalWrite(rideLED, !digitalRead(rideLED));
             ledTime = millis();
         }
@@ -55,30 +55,23 @@ namespace potentialCrash{
         else if (avg_time - (largestAccelTime) >= 5000000){ //If 5 second window after crash is over
             // config::crash_data_to_SD(history_accelerometer, history_gyroscope, history_times, crash_accelerometer, crash_gyroscope, crash_times); // Writes 5 secs after crash and 2 secs before to SD card
             Serial.println("Determining if Crash Occured");
-            crash = crash_detection::detectCrash(
+            hasCrashed = crash_detection::detectCrash(
                 history_accelerometer, history_gyroscope, history_times, 
                 crash_accelerometer, crash_gyroscope, crash_times, 
                 largestAccel_idx, crashIDX
             );
-            if (crash == 1){
-                Serial.println("Crash Occured!");
-                SerialBT.println("CRASH");
-                tone(buzzerPin, 4000);
-                delay(1000);
-                noTone(buzzerPin);
-                // Send notification
+            if (hasCrashed == 1){
+                states::updateState(3, 4);
             }
-            else if (crash == 0){
+            else if (hasCrashed == 0){
                 Serial.println("Crash Did not Occur");
+                states::updateState(3, 2);
             }
-            
-            largestAccel = 0;
-            largestAccelTime = 0;
-            largestAccel_idx = 0;
-            crashIDX = 0;
-            canCrash = true;
-            config::updateState(3, 2);
+        largestAccel = 0;
+        largestAccelTime = 0;
+        largestAccel_idx = 0;
+        crashIDX = 0;
+        canCrash = true;
         }
-        
     } 
 }
