@@ -6,7 +6,10 @@ BluetoothSerial SerialBT;
 
 int32_t accelerometer[3]; // Accelerometer will hold 3 values for x y and z
 int32_t gyroscope[3]; // gyroscope will hold 3 values for x y and z
-int32_t downVectors[3];
+std::array<float, 3> downVectors;
+std::array<float, 3> compareVectors;
+int accelVectorSampleSize = 200;
+int degreesCrashCheck = 15; // Amount of +- degrees acceptable as "upright"
 
 uint32_t start_time; 
 uint32_t end_time;
@@ -70,5 +73,20 @@ namespace config{
         }
         File file = SD.open(crashFile, FILE_WRITE);
         file.close();
+    }
+
+    bool compareDirections(){
+        float dotProduct;
+        dotProduct = (
+            downVectors[0]*compareVectors[0] +
+            downVectors[1]*compareVectors[1] +
+            downVectors[2]*compareVectors[2]
+        );
+        if (dotProduct >= cos(degreesCrashCheck * PI / 180)){ // compares dot product to cos(15°) or in radians as cos(0.2618)
+            return true;
+        }
+        else{
+            return false;
+        }
     }
 }

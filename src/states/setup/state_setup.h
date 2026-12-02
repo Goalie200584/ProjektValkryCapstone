@@ -15,6 +15,6 @@ namespace states{
     void commonSetupTasks();
     void commonLoopTasks();
     void buttonDecision();
-    void calculateDown();
+    std::array<float, 3> calculateDown(int sampleSize);
 }
 #endif

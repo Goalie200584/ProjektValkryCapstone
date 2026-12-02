@@ -1,7 +1,6 @@
 #include "crash_detection.h"
 
 namespace crash_detection{
-
     bool inside_limit(int16_t value, int low_limit, int high_limit){
         if (low_limit <= value && value <= high_limit){
             return true;
@@ -34,7 +33,8 @@ namespace crash_detection{
         uint32_t currentTime; //stored in us = microseconds
 
         bool ifStill;
-        bool spinTrigger = false;
+        bool isUpright; 
+        bool spinTrigger = false; 
         bool stationary = false;
 
         int firstStillIDX = -1; // -1 if not stationary everything else is its index
@@ -45,8 +45,8 @@ namespace crash_detection{
         float still_time_elapsed = -1;
         float total_still_time = 0;
 
-
         float degreesRotated = 0;
+       
         float timeSinceLast;
         int lastIDX = crashIDX - 1;
         
@@ -63,7 +63,7 @@ namespace crash_detection{
              
         }
 
-        for (int i = largestAccelIDX + 1; i <= crashIDX - 1; i++){
+        for (int i = largestAccelIDX + 1; i <= crashIDX - 1; i++){ // Parses through 5 secs after crash
             currentAccel = accel[i]; // stores current values for accelerations
             currentGyro = gyro[i]; // rotations
             currentTime = times[i]; // and times
@@ -74,7 +74,6 @@ namespace crash_detection{
                 degreesRotated = degreesRotated + (currentGyro * timeSinceLast); 
             }
 
-            
             
             if (!stationary && ifStill){ // catches any inital moment that appears to be still
                 firstStillIDX = i;
@@ -96,6 +95,11 @@ namespace crash_detection{
 
         } 
 
+        //After data has been calculated and parsed through
+
+        compareVectors = states::calculateDown(accelVectorSampleSize); // Gets normalized vector of "down" direction
+        isUpright = config::compareDirections();
+    
         if (stationary){ // after loop if bike is still stationary, make the last time the end still time 
             lastStillIDX = lastIDX;
             last_still_time = times[lastIDX];
@@ -108,15 +112,19 @@ namespace crash_detection{
                 still_time_elapsed = -1;  
         }
         
-        if (longest_still_time < single_stationary_time_limit && total_still_time < total_stationary_time_limit){
+        if (isUpright){
+            return false;
+        }
+        else if (longest_still_time < single_stationary_time_limit && total_still_time < total_stationary_time_limit){
             return false; 
         }
         else{
-            if (degreesRotated >= degrees_limit){
-                spinTrigger = true;
-                return true;
-            }  
-            return false;
+            return true;
+            // if (degreesRotated >= degrees_limit){
+            //     spinTrigger = true;
+            //     return true;
+            // }  
+            // return false;
         }
 
     }

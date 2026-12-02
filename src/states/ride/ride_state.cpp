@@ -12,7 +12,7 @@ namespace ride{
             if (lastState == 0){
                 states::startBluetooth();
                 states::commonSetupTasks();
-                states::calculateDown(); 
+                downVectors = states::calculateDown(accelVectorSampleSize); 
             }
             
             digitalWrite(rideLED, HIGH);

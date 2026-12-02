@@ -74,17 +74,27 @@ namespace states{
             digitalWrite(rideLED, HIGH);
         }
     }   
-    void calculateDown(){
-        int32_t accelZero[10];
-        int32_t accelOne[10];
-        int32_t accelTwo[10];
-        for (int i = 0; i < 10){
-            
-            int32_t magnitude = sqrt(accel[0] * accel[0] + accel[1] * accel[1] + accel[2] * accel[2]);
-            downVectors[0] = accel[0] / magnitude;
-            downVectors[1] = accel[1] / magnitude;
-            downVectors[2] = accel[2] / magnitude;
+    std::array<float, 3> calculateDown(int sampleSize){
+        int32_t accelZero = 0;
+        int32_t accelOne = 0;
+        int32_t accelTwo = 0;
+        std::array<float, 3> normalVectors;
+        int32_t accelVectors[3];
+        for (int i = 0; i < sampleSize; i++){
+            AccGyr.Get_X_Axes(accelVectors);
+            accelZero += accelVectors[0];
+            accelOne += accelVectors[1];
+            accelTwo += accelVectors[2];
+            delay(2);
         }
+        accelZero /= sampleSize;
+        accelOne /= sampleSize;
+        accelTwo /= sampleSize;
+        float magnitude = sqrt(accelZero * accelZero + accelOne * accelOne + accelTwo * accelTwo);
+        normalVectors[0] = accelZero / magnitude;
+        normalVectors[1] = accelOne / magnitude;
+        normalVectors[2] = accelTwo / magnitude;
+        return normalVectors;
     }
     
 }

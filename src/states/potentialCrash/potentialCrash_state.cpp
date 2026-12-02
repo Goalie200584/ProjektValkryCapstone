@@ -11,11 +11,11 @@ namespace potentialCrash{
         }
 
         digitalWrite(buzzerPin, HIGH);
-        lastBuzzer = millis();
-        if (millis() - lastBuzzer >= 300){
+        if (millis() - lastBuzzer >= 500){
             digitalWrite(buzzerPin, !digitalRead(buzzerPin));
+            lastBuzzer = millis();
         }
-
+       
         if (ledTime != 0 && millis() - ledTime >= 500){
             digitalWrite(rideLED, !digitalRead(rideLED));
             ledTime = 0;

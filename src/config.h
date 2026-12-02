@@ -3,9 +3,11 @@
 #include <Arduino.h>
 #include <Wire.h>
 #include <ISM330DLCSensor.h>
-#include "imu_regs.h"
+#include <array>
 #include <BluetoothSerial.h>
 #include <SD.h>
+#include <cmath>
+#include "imu_regs.h"
 
 #define sdaPin 21
 #define sclPin 22
@@ -45,7 +47,10 @@ extern BluetoothSerial SerialBT;
 
 extern int32_t accelerometer[3]; // Accelerometer will hold 3 values for x y and z
 extern int32_t gyroscope[3]; // gyroscope will hold 3 values for x y and z
-extern int32_t downVectors[3]; // Normalized Vectors to calculate if a bike is upright
+extern std::array<float, 3> downVectors; // Normalized Vectors to calculate if a bike is upright
+extern std::array<float, 3> compareVectors; // Normalized Vectors to compare to downVectors
+extern int accelVectorSampleSize;
+extern int degreesCrashCheck;
 
 extern uint32_t start_time; 
 extern uint32_t end_time;
@@ -93,6 +98,7 @@ namespace config{
     float power_of(float number, int power);
     int32_t standardize_xyz(int32_t values[3]);
     void initializeSD(bool isSD = false);
+    bool compareDirections();
 }
 
 #endif

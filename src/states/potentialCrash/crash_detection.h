@@ -2,6 +2,7 @@
 #define CRASH_DETECTION_H
 #include <Arduino.h>
 #include "../../config.h"
+#include "../setup/state_setup.h"
 
 namespace crash_detection {
     bool inside_limit(int16_t value, int low_limit, int high_limit);
