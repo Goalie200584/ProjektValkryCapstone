@@ -43,6 +43,7 @@ namespace ride{
                 largestAccel_idx = crashIDX;
             }
             states::updateState(2, 3);
+            return;
         }
         else {
             idx++;

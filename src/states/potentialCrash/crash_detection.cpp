@@ -51,6 +51,10 @@ namespace crash_detection{
         int lastIDX = crashIDX - 1;
         
 
+        if ((crashLength < 10000) || (crashLength > 50000)){
+            return false;
+        }
+
         for (int k = 1; k < two_second_length; k++){
             currentGyro = history_gyro[k]; // rotations
             currentTime = history_times[k]; // and times
@@ -112,7 +116,7 @@ namespace crash_detection{
                 still_time_elapsed = -1;  
         }
         
-        if (isUpright){
+        if (isUpright && degreesRotated < 360){
             return false;
         }
         else if (longest_still_time < single_stationary_time_limit && total_still_time < total_stationary_time_limit){

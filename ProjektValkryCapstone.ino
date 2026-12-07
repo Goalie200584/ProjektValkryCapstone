@@ -19,6 +19,9 @@ void setup(){
   bus.begin(sdaPin, sclPin);
   bus.setClock(400000);
 
+  gpi_hold_dis(SENSOR_PWR_PIN);
+
+  pinMode(SENSOR_PWR_PIN, OUTPUT);
   pinMode(buzzerPin, OUTPUT);
   pinMode(cancelPin, INPUT);
   pinMode(batteryLevelPin, INPUT);
@@ -33,8 +36,7 @@ void setup(){
   esp_sleep_enable_ext0_wakeup((gpio_num_t)cancelPin, 0);
 
   state = 0; // indicates state SLEEP
-  changeState = true;
-
+  
   if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT0){
     states::buttonDecision();
   }

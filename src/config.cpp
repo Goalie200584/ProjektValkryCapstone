@@ -4,6 +4,7 @@ TwoWire bus = TwoWire(1); // starts I2C
 ISM330DLCSensor AccGyr(&bus, ISM330DLC_ACC_GYRO_I2C_ADDRESS_LOW); // Initializes IMU
 BluetoothSerial SerialBT;
 
+int accel_limit = 5000; // Limit for flagging a potential crash in mg; Adjustable from within app, default 12000 
 int32_t accelerometer[3]; // Accelerometer will hold 3 values for x y and z
 int32_t gyroscope[3]; // gyroscope will hold 3 values for x y and z
 std::array<float, 3> downVectors;
@@ -36,9 +37,12 @@ int16_t history_accelerometer[two_second_length]; // For the 2 seconds of histor
 int16_t history_gyroscope[two_second_length];
 uint32_t history_times[two_second_length];
 
+uint32_t firstAccelTime;
+uint32_t lastAccelTime;
 uint32_t largestAccelTime; //Records the time that the largest accel had taken place 
 float largestAccel = 0; //records the magnitutde of the largest accleration during a crash
 int largestAccel_idx;
+
 
 bool canCrash = true;
 

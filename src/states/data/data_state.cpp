@@ -11,6 +11,7 @@ namespace data{
                 Serial.println("Card mount failed"); 
                 isSDCard = false;
                 states::updateState(1, 0);
+                return;
             }
             else{
                 Serial.println("SD Card Mounted");
@@ -25,6 +26,7 @@ namespace data{
         
         if (digitalRead(cancelPin) == 0){
             states::updateState(1, 0);
+            return;
         }
 
         sd_card::readingsSwitch();

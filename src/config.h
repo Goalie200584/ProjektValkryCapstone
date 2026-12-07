@@ -11,7 +11,6 @@
 
 #define sdaPin 21
 #define sclPin 22
-#define accel_limit 5000 // Limit for flagging a potential crash in mg, 12 g's or 12000 mg's set at 13,000 to account for gravity
 #define degrees_limit 90 // limit for flagging whether the bike is upright or not 
 #define still_low_limit 950
 #define still_high_limit 1100
@@ -37,9 +36,12 @@
 #define deadBattery 3000 // about 3 volts
 
 #define CS_PIN 5
+#define SENSOR_PWR_PIN 13
 
 const int two_second_length = frequency * 2;
 const int five_second_length = frequency * 5;
+
+extern int accel_limit; // Limit for flagging a potential crash in mg; Adjustable from within app, default 12000 
 
 extern TwoWire bus; // starts I2C
 extern ISM330DLCSensor AccGyr; // Initializes IMU
@@ -77,6 +79,8 @@ extern int16_t history_accelerometer[two_second_length]; // For the 2 seconds of
 extern int16_t history_gyroscope[two_second_length];
 extern uint32_t history_times[two_second_length];
 
+extern uint32_t firstAccelTime;
+extern uint32_t lastAccelTime;
 extern uint32_t largestAccelTime; //Records the time that the largest accel had taken place 
 extern float largestAccel; //records the magnitutde of the largest accleration during a crash
 extern int largestAccel_idx;
@@ -99,6 +103,7 @@ namespace config{
     int32_t standardize_xyz(int32_t values[3]);
     void initializeSD(bool isSD = false);
     bool compareDirections();
+    void update
 }
 
 #endif

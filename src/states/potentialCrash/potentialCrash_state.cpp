@@ -1,6 +1,7 @@
 #include "potentialCrash_state.h"
 static uint32_t ledTime;
 
+
 namespace potentialCrash{
     void potentialCrashState(int lastState){
         if (lastState != 3){
@@ -10,20 +11,19 @@ namespace potentialCrash{
             ledTime = millis();
         }
 
-        digitalWrite(buzzerPin, HIGH);
-        if (millis() - lastBuzzer >= 500){
-            digitalWrite(buzzerPin, !digitalRead(buzzerPin));
-            lastBuzzer = millis();
-        }
-       
+        
         if (ledTime != 0 && millis() - ledTime >= 500){
             digitalWrite(rideLED, !digitalRead(rideLED));
             ledTime = 0;
         }
+
         states::commonLoopTasks();
         if (current_accelerometer > accel_limit && canCrash){
             Serial.println(current_accelerometer);
             Serial.println("We have exceeded the accel limit my friend");
+            if (firstAccelTime != 0){
+                firstAccelTime == avg_time;
+            }
             if (largestAccel < current_accelerometer){
                 largestAccel = current_accelerometer;
                 largestAccelTime = avg_time;
@@ -33,6 +33,9 @@ namespace potentialCrash{
         }
         else if (current_accelerometer < accel_limit && canCrash){
             canCrash = false;
+            lastAcceltime = avg_time;
+            crashLength = lastAccelTime - firstAccelTime;
+            
         }
 
         if (avg_time - (largestAccelTime) < 5000000){

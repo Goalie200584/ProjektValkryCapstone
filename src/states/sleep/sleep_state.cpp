@@ -11,6 +11,8 @@ namespace sleeps{
         //     SerialBT.flush();
         // }
 
+        digitalWrite(SENSOR_PWR_PIN, HIGH); // Cuts power to sensors
+        gpio_hold_en(SENSOR_PWR_PIN);
         Serial.flush();
         esp_deep_sleep_start();
     }
