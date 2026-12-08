@@ -47,8 +47,9 @@ namespace states{
         }
         if (SerialBT.hasClient() && (millis() - lastConnectionCheck) > 1000){
             lastConnectionCheck = millis();
-            SerialBT.println("Still Awake I Promise");
+            SerialBT.println("AC"); // "Awake Check"
         }
+        config::getBluetoothReceived();
     }
     void buttonDecision(){
         int taps = 0;

@@ -9,6 +9,7 @@
 #include <BluetoothSerial.h>
 #include <iostream>
 #include <iterator>
+
 namespace potentialCrash{
     void potentialCrashState(int lastState);
 }

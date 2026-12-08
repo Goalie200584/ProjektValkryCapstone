@@ -1,10 +1,12 @@
 #include "config.h"
 
+Preferences prefs;
+
 TwoWire bus = TwoWire(1); // starts I2C
 ISM330DLCSensor AccGyr(&bus, ISM330DLC_ACC_GYRO_I2C_ADDRESS_LOW); // Initializes IMU
 BluetoothSerial SerialBT;
 
-int accel_limit = 5000; // Limit for flagging a potential crash in mg; Adjustable from within app, default 12000 
+int accel_limit = 9000; // Limit for flagging a potential crash in mg; Adjustable from within app, default 9000
 int32_t accelerometer[3]; // Accelerometer will hold 3 values for x y and z
 int32_t gyroscope[3]; // gyroscope will hold 3 values for x y and z
 std::array<float, 3> downVectors;
@@ -28,6 +30,8 @@ String crashFile = "/crashData.csv";
 int16_t crash_accelerometer[five_second_length]; // For the 5 seconds of data AFTER a potential crash
 int16_t crash_gyroscope[five_second_length];
 uint32_t crash_times[five_second_length];
+float avg_speed_after_crash = 0;
+int speed_samples = 0;
 
 int crashIDX = 0; 
 int16_t current_accelerometer;
@@ -39,6 +43,8 @@ uint32_t history_times[two_second_length];
 
 uint32_t firstAccelTime;
 uint32_t lastAccelTime;
+uint32_t crashLength; 
+
 uint32_t largestAccelTime; //Records the time that the largest accel had taken place 
 float largestAccel = 0; //records the magnitutde of the largest accleration during a crash
 int largestAccel_idx;
@@ -57,7 +63,7 @@ int state = 0;
 int prevState = 0;
 bool changeState = false;
 
-
+bool isConnected = false;
 namespace config{
     float power_of(float number, int power){ // raises number to certain power
         float running = 1;
@@ -93,4 +99,37 @@ namespace config{
             return false;
         }
     }
+    void getSpeed(){
+        SerialBT.println("GET SPEED");
+    }
+    void processSpeed(){
+        if (speed_samples != 0){
+            avg_speed_after_crash = avg_speed_after_crash / speed_samples;
+        }
+        
+    }
+    void getBluetoothReceived(){
+        if (SerialBT.available() > 0){ // Updates accleration threshold or int16_t accel_limit
+            String message = SerialBT.readStringUntil('\n');
+            message.trim();
+            if (message.startsWith("THRESHOLD:")){
+                int threshold = message.substring(10).toInt();
+                if (threshold >= 7 && threshold <= 12){
+                    accel_limit = threshold * 1000;
+                    prefs.putInt("Threshold", accel_limit);
+                    SerialBT.println("TU"); // "Threshold Updated" Sent back to app as a confirmation
+                }
+                else{
+                    SerialBT.println("TNU"); // Threshold Not Updated" send back to app
+                }
+                
+            }
+            else if (message.startsWith("SPEED:")){
+                avg_speed_after_crash += message.substring(6).toFloat();
+                speed_samples += 1;
+            }
+            
+        }
+    }
+
 }

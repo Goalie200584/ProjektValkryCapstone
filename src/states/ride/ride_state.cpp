@@ -19,13 +19,13 @@ namespace ride{
             idx = 0;
         }
 
-
         if (idx >= two_second_length){
             idx = 0;
         }
 
         if (digitalRead(cancelPin) == 0){
             states::updateState(2, 0);
+            return;
         }
 
         states::commonLoopTasks();
@@ -41,6 +41,7 @@ namespace ride{
                 largestAccel = current_accelerometer;
                 largestAccelTime = avg_time;
                 largestAccel_idx = crashIDX;
+                firstAccelTime = avg_time;
             }
             states::updateState(2, 3);
             return;

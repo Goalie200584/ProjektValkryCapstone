@@ -26,7 +26,7 @@ namespace crash_detection{
     bool detectCrash(
         int16_t history_accel[two_second_length], int16_t history_gyro[two_second_length], uint32_t history_times[two_second_length],
         int16_t accel[five_second_length], int16_t gyro[five_second_length], uint32_t times[five_second_length], 
-        int largestAccelIDX, int crashIDX
+        int largestAccelIDX, int crashIDX, float avg_speed
     ){ 
         int16_t currentAccel; // stored in mg's = mm/s^2
         int16_t currentGyro; // stored in dps = degrees per second = d/s
@@ -51,7 +51,7 @@ namespace crash_detection{
         int lastIDX = crashIDX - 1;
         
 
-        if ((crashLength < 10000) || (crashLength > 50000)){
+        if ((crashLength < 10000) || (crashLength > 50000)){ // Usual at 10k and 50k 10ms and 50ms
             return false;
         }
 
@@ -84,6 +84,7 @@ namespace crash_detection{
                 first_still_time = times[i];
                 stationary = true;
             }
+
             else if (stationary && !ifStill){ // catches any movement after a moement that appears to be still
                 stationary = false;
                 lastStillIDX = i;
@@ -116,7 +117,7 @@ namespace crash_detection{
                 still_time_elapsed = -1;  
         }
         
-        if (isUpright && degreesRotated < 360){
+        if (isUpright || avg_speed >= (SPEED_THRESHOLD * 1397.0f/3125)){ // Converts from MPH for SPEED_THRESHOLD to m/s
             return false;
         }
         else if (longest_still_time < single_stationary_time_limit && total_still_time < total_stationary_time_limit){

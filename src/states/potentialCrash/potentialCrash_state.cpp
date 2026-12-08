@@ -1,6 +1,8 @@
 #include "potentialCrash_state.h"
 static uint32_t ledTime;
 
+uint32_t lastSpeedTime;
+uint32_t enterTime;
 
 namespace potentialCrash{
     void potentialCrashState(int lastState){
@@ -9,6 +11,10 @@ namespace potentialCrash{
             states::updateState(state, state);
             digitalWrite(rideLED, !digitalRead(rideLED));
             ledTime = millis();
+            lastSpeedTime = millis();
+            enterTime = millis();
+            avg_speed_after_crash = 0;
+            speed_samples = 0;
         }
 
         
@@ -18,11 +24,17 @@ namespace potentialCrash{
         }
 
         states::commonLoopTasks();
+
+        if (millis() - lastSpeedTime > 500 && millis() - enterTime > 3000){ // Only samples twice a second and in the last 2 secs of potentialcrash window
+            config::getSpeed();
+            lastSpeedTime = millis();
+        }
+
         if (current_accelerometer > accel_limit && canCrash){
             Serial.println(current_accelerometer);
             Serial.println("We have exceeded the accel limit my friend");
-            if (firstAccelTime != 0){
-                firstAccelTime == avg_time;
+            if (firstAccelTime == 0){
+                firstAccelTime = avg_time;
             }
             if (largestAccel < current_accelerometer){
                 largestAccel = current_accelerometer;
@@ -33,7 +45,7 @@ namespace potentialCrash{
         }
         else if (current_accelerometer < accel_limit && canCrash){
             canCrash = false;
-            lastAcceltime = avg_time;
+            lastAccelTime = avg_time;
             crashLength = lastAccelTime - firstAccelTime;
             
         }
@@ -64,10 +76,11 @@ namespace potentialCrash{
         else if (avg_time - (largestAccelTime) >= 5000000){ //If 5 second window after crash is over
             // config::crash_data_to_SD(history_accelerometer, history_gyroscope, history_times, crash_accelerometer, crash_gyroscope, crash_times); // Writes 5 secs after crash and 2 secs before to SD card
             Serial.println("Determining if Crash Occured");
+            config::processSpeed();
             hasCrashed = crash_detection::detectCrash(
                 history_accelerometer, history_gyroscope, history_times, 
                 crash_accelerometer, crash_gyroscope, crash_times, 
-                largestAccel_idx, crashIDX
+                largestAccel_idx, crashIDX, avg_speed_after_crash
             );
             if (hasCrashed == 1){
                 states::updateState(3, 4);
@@ -79,8 +92,13 @@ namespace potentialCrash{
         largestAccel = 0;
         largestAccelTime = 0;
         largestAccel_idx = 0;
+        firstAccelTime = 0;
+        lastAccelTime = 0;
         crashIDX = 0;
         canCrash = true;
+        crashLength = 0;
+        avg_speed_after_crash = 0;
+        speed_samples = 0;
         }
     } 
 }

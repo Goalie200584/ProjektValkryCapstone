@@ -2,8 +2,8 @@
 #include <ISM330DLCSensor.h>
 #include <BluetoothSerial.h>
 #include <SD.h>
+#include <Preferences.h>
 #include "./src/imu_regs.h"
-#include "./src/config.h"
 #include "./src/battery.h"
 #include "./src/config.h"
 #include "./src/states/potentialCrash/crash_detection.h"
@@ -19,7 +19,10 @@ void setup(){
   bus.begin(sdaPin, sclPin);
   bus.setClock(400000);
 
-  gpi_hold_dis(SENSOR_PWR_PIN);
+  prefs.begin("valkry", false);
+  accel_limit = prefs.getInt("Threshold", 9000);
+
+  gpio_hold_dis((gpio_num_t)SENSOR_PWR_PIN); // Restores power to sensors
 
   pinMode(SENSOR_PWR_PIN, OUTPUT);
   pinMode(buzzerPin, OUTPUT);
@@ -46,6 +49,10 @@ void setup(){
 void loop(){
   if (CRITICAL_SHUTDOWN){
     // send notif to phone, that devcie is shutting down, due to battery drain
+    if (SerialBT.hasClient()){
+      SerialBT.println("BATTERY LOW");
+      delay(500);
+    }
     states::updateState(0,0);
   }
   if (state == 0 || state == 1){
@@ -56,6 +63,14 @@ void loop(){
   }
   else {
     digitalWrite(connLED, LOW);
+  }
+  if (!isConnected && SerialBT.hasClient()){
+    isConnected = true;
+    SerialBT.print("STARTUP:THRESHOLD:");
+    SerialBT.println(accel_limit/1000);
+  }
+  else if (isConnected && !SerialBT.hasClient()){
+    isConnected = false;
   }
 
   switch (state){

@@ -363,6 +363,7 @@
                 "/home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/libraries/BluetoothSerial/src",
                 "/home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/libraries/SD/src",
                 "/home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/libraries/FS/src",
+                "/home/linuxhacker/.arduino15/packages/esp32/hardware/esp32/3.3.13/libraries/Preferences/src",
                 "/home/linuxhacker/.arduino15/packages/esp32/tools/esp-x32/2610/xtensa-esp-elf/include/c++/14.4.0",
                 "/home/linuxhacker/.arduino15/packages/esp32/tools/esp-x32/2610/xtensa-esp-elf/include/c++/14.4.0/xtensa-esp-elf/esp32",
                 "/home/linuxhacker/.arduino15/packages/esp32/tools/esp-x32/2610/xtensa-esp-elf/include/c++/14.4.0/backward",
