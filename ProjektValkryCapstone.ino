@@ -12,6 +12,7 @@
 #include "./src/states/ride/ride_state.h"
 #include "./src/states/potentialCrash/potentialCrash_state.h"
 #include "./src/states/crash/crash_state.h"
+#include "./src/simulation/simulate_crash.h"
 
 void setup(){
   Serial.begin(115200);
@@ -40,15 +41,19 @@ void setup(){
 
   state = 0; // indicates state SLEEP
   
+  
+
   if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT0){
     states::buttonDecision();
   }
-
+  if (simLock){
+    simulation::setupSimulation();
+  }
 }
 
 void loop(){
   if (CRITICAL_SHUTDOWN){
-    // send notif to phone, that devcie is shutting down, due to battery drain
+    // send notification to phone, that device is shutting down, due to battery drain
     if (SerialBT.hasClient()){
       SerialBT.println("BATTERY LOW");
       delay(500);
@@ -81,7 +86,7 @@ void loop(){
       data::dataState(prevState);
       break;
     case(2):
-      ride::rideState(prevState);
+      ride::rideState(prevState, simLock);
       break;
     case(3):
       potentialCrash::potentialCrashState(prevState);

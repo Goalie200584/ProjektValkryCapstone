@@ -3,13 +3,10 @@
 #include <Arduino.h>
 #include "../../config.h"
 #include "../../sd_card.h"
-#include "../../battery.h"
-#include "../potentialCrash/crash_detection.h"
 #include "../setup/state_setup.h"
 #include <BluetoothSerial.h>
-#include <iostream>
-#include <iterator>
 namespace crash{
-    void crashState(int lastState);
+    void crashState(int lastState); // crash alert state; sends notification to app that a crash has occured, allows the user for a 2 second window
+                                    // to cancel the crash notification to phone
 }
 #endif

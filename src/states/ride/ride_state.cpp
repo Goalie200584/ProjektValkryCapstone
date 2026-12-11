@@ -1,6 +1,6 @@
 #include "ride_state.h"
 namespace ride{
-    void rideState(int lastState){ // runs on a loop if state = 2
+    void rideState(int lastState, bool simulate){ // runs on a loop if state = 2
         if (lastState != 2){ // if states changed
             while(digitalRead(cancelPin) == 0){
                 delay(10);
@@ -30,9 +30,12 @@ namespace ride{
 
         states::commonLoopTasks();
 
-        history_accelerometer[idx] = current_accelerometer; // Standardizes acceleration to one vector
-        history_gyroscope[idx] = current_gyroscope; // Standardizes gyro to one vector
-        history_times[idx] = avg_time; 
+        simulation::simulateLockint16_t(simLock, current_accelerometer, 0, idx);
+        simulation::simulateLockint16_t(simLock, current_gyroscope, 2, idx);
+        simulation::simulateLockuint32_t(simLock, current_gyroscope, 4, idx);
+        // history_accelerometer[idx] = current_accelerometer; // Standardizes acceleration to one vector
+        // history_gyroscope[idx] = current_gyroscope; // Standardizes gyro to one vector
+        // history_times[idx] = avg_time; 
 
         if (current_accelerometer >= accel_limit && canCrash){
             Serial.println(current_accelerometer);

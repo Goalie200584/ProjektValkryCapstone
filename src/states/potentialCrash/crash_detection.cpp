@@ -1,19 +1,20 @@
 #include "crash_detection.h"
 
+// I had a potential question that came up for this file that was important to remember cause it was a difficult answer, but i cant remember what it was now 
 namespace crash_detection{
     bool inside_limit(int16_t value, int low_limit, int high_limit){
-        if (low_limit <= value && value <= high_limit){
-            return true;
+        if (low_limit <= value && value <= high_limit){ // computes if value is larger than low thimit, but smaller than high limit
+            return true; // if so, return true;
         }
         else {
-            return false;
+            return false; // if not, return false;
         }
     }
-    bool is_still(
+    bool is_still( 
         int16_t accelValue, int accelLowlimit, int accelHighLimit, 
         int16_t gyroValue, int gyroLimit
     ){
-        bool bigAccel = !inside_limit(accelValue, accelLowlimit, accelHighLimit);
+        bool bigAccel = !inside_limit(accelValue, accelLowlimit, accelHighLimit); // 
 
         if (!bigAccel && gyroValue <= gyroLimit){
             return true;
@@ -80,12 +81,12 @@ namespace crash_detection{
 
             
             if (!stationary && ifStill){ // catches any inital moment that appears to be still
-                firstStillIDX = i;
+                firstStillIDX = i; // this is the calcualtion for the direction comparing
                 first_still_time = times[i];
                 stationary = true;
             }
 
-            else if (stationary && !ifStill){ // catches any movement after a moement that appears to be still
+            else if (stationary && !ifStill){ // catches any movement after a moment that appears to be still
                 stationary = false;
                 lastStillIDX = i;
                 last_still_time = times[i];
