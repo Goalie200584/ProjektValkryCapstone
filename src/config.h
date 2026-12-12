@@ -103,15 +103,6 @@ extern int prevState; // stores prev state, so the new state can run initializat
 
 extern bool isConnected; // stores whether or not the app is connected to device 
 
-extern bool simLock;
-
-extern int16_t sim_history_accelerometer[two_second_length]; 
-extern int16_t sim_history_gyroscope[two_second_length];
-extern uint32_t sim_history_times[two_second_length];
-
-extern int16_t sim_crash_accelerometer[five_second_length]; 
-extern int16_t sim_crash_gyroscope[five_second_length];
-extern uint32_t sim_crash_gyroscope[five_second_length];
 
 namespace config{
     float power_of(float number, int power); // function to compute numbers to a power of something, -> returns float 

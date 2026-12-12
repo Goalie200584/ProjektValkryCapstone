@@ -6,11 +6,10 @@
 #include "../../battery.h"
 #include "../potentialCrash/crash_detection.h" 
 #include "../setup/state_setup.h"
-#include "../../simulation/simulate_crash.h"
 #include <BluetoothSerial.h>
 #include <iostream>
 #include <iterator>
 namespace ride{
-    void rideState(int lastState, bool simulate);
+    void rideState(int lastState);
 }
 #endif

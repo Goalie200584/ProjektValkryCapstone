@@ -13,14 +13,14 @@ namespace crash_detection{
     bool is_still( 
         int16_t accelValue, int accelLowlimit, int accelHighLimit, 
         int16_t gyroValue, int gyroLimit
-    ){
-        bool bigAccel = !inside_limit(accelValue, accelLowlimit, accelHighLimit); // 
+    ){  
+        bool bigAccel = !inside_limit(accelValue, accelLowlimit, accelHighLimit); // computes if there is an acceleration above the limi
 
-        if (!bigAccel && gyroValue <= gyroLimit){
-            return true;
+        if (!bigAccel && gyroValue <= gyroLimit){ // 
+            return true; // return true; still
         }
         else {
-            return false;
+            return false; // return false; moving
         }
     }
 
@@ -33,10 +33,9 @@ namespace crash_detection{
         int16_t currentGyro; // stored in dps = degrees per second = d/s
         uint32_t currentTime; //stored in us = microseconds
 
-        bool ifStill;
-        bool isUpright; 
-        bool spinTrigger = false; 
-        bool stationary = false;
+        bool ifStill; // stores bike movement status
+        bool isUpright; // stores bike upright status
+        bool stationary = false; // stores if bike is stationary or not
 
         int firstStillIDX = -1; // -1 if not stationary everything else is its index
         uint32_t first_still_time = 0;
@@ -52,7 +51,7 @@ namespace crash_detection{
         int lastIDX = crashIDX - 1;
         
 
-        if ((crashLength < 10000) || (crashLength > 50000)){ // Usual at 10k and 50k 10ms and 50ms
+        if ((crashLength < 10000) || (crashLength > 50000)){ // Usual at 10k and 50k; 10ms and 50ms
             return false;
         }
 
@@ -60,7 +59,7 @@ namespace crash_detection{
             currentGyro = history_gyro[k]; // rotations
             currentTime = history_times[k]; // and times
 
-            if (((times[largestAccelIDX] - currentTime) / 1000000.0f) < 1){
+            if (((times[largestAccelIDX] - currentTime) / 1000000.0f) < 1){ // if one second last past since largest acceleration 
                 timeSinceLast = (currentTime - history_times[k-1]) / 1000000.0f;
                 degreesRotated = degreesRotated + (currentGyro * timeSinceLast);
             }
@@ -74,40 +73,41 @@ namespace crash_detection{
             currentTime = times[i]; // and times
 
             timeSinceLast = (currentTime - times[i-1]) / 1000000.0f; // finds time elapsed since last sample in seconds
-            ifStill = is_still(currentAccel, still_low_limit, still_high_limit, gyro[i], GYRO_LIMIT);
-            if (!ifStill){
-                degreesRotated = degreesRotated + (currentGyro * timeSinceLast); 
+            ifStill = is_still(currentAccel, still_low_limit, still_high_limit, gyro[i], GYRO_LIMIT); // determines if bike is still 
+            if (!ifStill){ // if bike is moving
+                degreesRotated = degreesRotated + (currentGyro * timeSinceLast); // calculate and add degrees rotated
             }
 
             
             if (!stationary && ifStill){ // catches any inital moment that appears to be still
-                firstStillIDX = i; // this is the calcualtion for the direction comparing
-                first_still_time = times[i];
+                firstStillIDX = i; // this is the calculation for the direction comparing
+                first_still_time = times[i]; // the time of first stationary event
                 stationary = true;
             }
 
             else if (stationary && !ifStill){ // catches any movement after a moment that appears to be still
-                stationary = false;
-                lastStillIDX = i;
-                last_still_time = times[i];
-                still_time_elapsed = ((last_still_time - first_still_time) / 1000000.0f);
-                total_still_time += still_time_elapsed;
+                stationary = false; // sets bike to moving
+                lastStillIDX = i; // marks last index the bike was still
+                last_still_time = times[i]; // marks last time bike was still
+                still_time_elapsed = ((last_still_time - first_still_time) / 1000000.0f); // computes how long the bike was still for 
+                total_still_time += still_time_elapsed; // adds still length to the total still time
                 
-                if (still_time_elapsed > longest_still_time){
+                // if this amount of time still was the longest in one single period, then set this as th longest still period
+                if (still_time_elapsed > longest_still_time){ 
                     longest_still_time = still_time_elapsed;
                 }
-                still_time_elapsed = -1;  
+                still_time_elapsed = -1; // sets it for a new period of stillness
             }
 
         } 
 
-        //After data has been calculated and parsed through
+        // After data has been calculated and parsed through
 
         compareVectors = states::calculateDown(accelVectorSampleSize); // Gets normalized vector of "down" direction
-        isUpright = config::compareDirections();
+        isUpright = config::compareDirections(); // 
     
         if (stationary){ // after loop if bike is still stationary, make the last time the end still time 
-            lastStillIDX = lastIDX;
+            lastStillIDX = lastIDX; // 
             last_still_time = times[lastIDX];
             still_time_elapsed = ((last_still_time - first_still_time) / 1000000.0f);
             total_still_time += still_time_elapsed;
@@ -126,11 +126,6 @@ namespace crash_detection{
         }
         else{
             return true;
-            // if (degreesRotated >= degrees_limit){
-            //     spinTrigger = true;
-            //     return true;
-            // }  
-            // return false;
         }
 
     }

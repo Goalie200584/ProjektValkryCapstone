@@ -12,7 +12,6 @@
 #include "./src/states/ride/ride_state.h"
 #include "./src/states/potentialCrash/potentialCrash_state.h"
 #include "./src/states/crash/crash_state.h"
-#include "./src/simulation/simulate_crash.h"
 
 void setup(){
   Serial.begin(115200);
@@ -45,9 +44,6 @@ void setup(){
 
   if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT0){
     states::buttonDecision();
-  }
-  if (simLock){
-    simulation::setupSimulation();
   }
 }
 
@@ -86,7 +82,7 @@ void loop(){
       data::dataState(prevState);
       break;
     case(2):
-      ride::rideState(prevState, simLock);
+      ride::rideState(prevState);
       break;
     case(3):
       potentialCrash::potentialCrashState(prevState);

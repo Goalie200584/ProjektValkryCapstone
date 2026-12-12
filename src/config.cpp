@@ -61,15 +61,6 @@ int prevState = 0;
 
 bool isConnected = false; // not connected to app on startup
 
-bool simulate = false;
-
-int16_t sim_history_accelerometer[two_second_length]; 
-int16_t sim_history_gyroscope[two_second_length];
-uint32_t sim_history_times[two_second_length];
-
-int16_t sim_crash_accelerometer[five_second_length]; 
-int16_t sim_crash_gyroscope[five_second_length];
-uint32_t sim_crash_times[five_second_length];
 
 namespace config{
     float power_of(float number, int power){ // raises number to certain power

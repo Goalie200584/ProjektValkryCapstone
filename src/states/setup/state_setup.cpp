@@ -70,10 +70,6 @@ namespace states{
         if (taps == 2){
             states::updateState(0,2);
         }
-        else if (taps == 3){
-            simLock = true;
-            states::updateState(0,2);
-        }
         else if (taps == 0 && tapping == true){
             // states::updateState(0,1);
             // digitalWrite(rideLED, HIGH);
