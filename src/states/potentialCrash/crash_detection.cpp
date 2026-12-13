@@ -1,9 +1,8 @@
 #include "crash_detection.h"
 
-// I had a potential question that came up for this file that was important to remember cause it was a difficult answer, but i cant remember what it was now 
 namespace crash_detection{
     bool inside_limit(int16_t value, int low_limit, int high_limit){
-        if (low_limit <= value && value <= high_limit){ // computes if value is larger than low thimit, but smaller than high limit
+        if (low_limit <= value && value <= high_limit){ // computes if value is larger than low the limit, but smaller than high limit
             return true; // if so, return true;
         }
         else {
@@ -14,9 +13,10 @@ namespace crash_detection{
         int16_t accelValue, int accelLowlimit, int accelHighLimit, 
         int16_t gyroValue, int gyroLimit
     ){  
-        bool bigAccel = !inside_limit(accelValue, accelLowlimit, accelHighLimit); // computes if there is an acceleration above the limi
-
-        if (!bigAccel && gyroValue <= gyroLimit){ // 
+        /*
+            computes if the bike is still based on gravity calculations, if within a certain acceleration limit, its only gravity acting on the device, no bumps
+        */
+        if (!bigAccel && gyroValue <= gyroLimit){ 
             return true; // return true; still
         }
         else {
@@ -29,7 +29,7 @@ namespace crash_detection{
         int16_t accel[five_second_length], int16_t gyro[five_second_length], uint32_t times[five_second_length], 
         int largestAccelIDX, int crashIDX, float avg_speed
     ){ 
-        int16_t currentAccel; // stored in mg's = mm/s^2
+        int16_t currentAccel; // stored in milli-g
         int16_t currentGyro; // stored in dps = degrees per second = d/s
         uint32_t currentTime; //stored in us = microseconds
 
@@ -39,33 +39,41 @@ namespace crash_detection{
 
         int firstStillIDX = -1; // -1 if not stationary everything else is its index
         uint32_t first_still_time = 0;
-        int lastStillIDX = -1; // -1 if not stationary, 0 if stationary until the end, anothing else if its index
+        int lastStillIDX = -1; // -1 if not stationary, 0 if stationary until the end, anything else is its index
         uint32_t last_still_time = 0;
         float longest_still_time = -1;
         float still_time_elapsed = -1;
         float total_still_time = 0;
 
-        float degreesRotated = 0;
+        // float degreesRotated = 0; 
        
         float timeSinceLast;
-        int lastIDX = crashIDX - 1;
+        int lastIDX = crashIDX - 1; // last recorded sample
         
-
-        if ((crashLength < 10000) || (crashLength > 50000)){ // Usual at 10k and 50k; 10ms and 50ms
+        /*
+            Impact spike must last between 10 and 50 ms (contract spec) 
+            if not, decide no crash
+        */
+        if ((crashLength < 10000) || (crashLength > 50000)){ // crash length in micro-seconds
             return false;
         }
 
-        for (int k = 1; k < two_second_length; k++){
-            currentGyro = history_gyro[k]; // rotations
-            currentTime = history_times[k]; // and times
+        /*
+            History not currently used, but will be returning in future iterations to help 
+            determine if the bike has crashed or not 
+        */
 
-            if (((times[largestAccelIDX] - currentTime) / 1000000.0f) < 1){ // if one second last past since largest acceleration 
-                timeSinceLast = (currentTime - history_times[k-1]) / 1000000.0f;
-                degreesRotated = degreesRotated + (currentGyro * timeSinceLast);
-            }
+        // for (int k = 1; k < two_second_length; k++){
+        //     currentGyro = history_gyro[k]; // rotations
+        //     currentTime = history_times[k]; // and times
+
+        //     // if (((times[largestAccelIDX] - currentTime) / 1000000.0f) < 1){ // is history sample is within 1 second of peak acceleration
+        //     //     timeSinceLast = (currentTime - history_times[k-1]) / 1000000.0f; // 
+        //     //     degreesRotated = degreesRotated + (currentGyro * timeSinceLast);
+        //     // }
 
              
-        }
+        // }
 
         for (int i = largestAccelIDX + 1; i <= crashIDX - 1; i++){ // Parses through 5 secs after crash
             currentAccel = accel[i]; // stores current values for accelerations
@@ -74,13 +82,17 @@ namespace crash_detection{
 
             timeSinceLast = (currentTime - times[i-1]) / 1000000.0f; // finds time elapsed since last sample in seconds
             ifStill = is_still(currentAccel, still_low_limit, still_high_limit, gyro[i], GYRO_LIMIT); // determines if bike is still 
-            if (!ifStill){ // if bike is moving
-                degreesRotated = degreesRotated + (currentGyro * timeSinceLast); // calculate and add degrees rotated
-            }
+
+            /*
+                Unused, for future use: see above note
+            */
+            // if (!ifStill){ // if bike is moving
+            //     degreesRotated = degreesRotated + (currentGyro * timeSinceLast); // calculate and add degrees rotated
+            // }
 
             
-            if (!stationary && ifStill){ // catches any inital moment that appears to be still
-                firstStillIDX = i; // this is the calculation for the direction comparing
+            if (!stationary && ifStill){ // catches any initial moment that appears to be still
+                firstStillIDX = i; // assigns the first point at which the bike is still to an index
                 first_still_time = times[i]; // the time of first stationary event
                 stationary = true;
             }
@@ -92,7 +104,7 @@ namespace crash_detection{
                 still_time_elapsed = ((last_still_time - first_still_time) / 1000000.0f); // computes how long the bike was still for 
                 total_still_time += still_time_elapsed; // adds still length to the total still time
                 
-                // if this amount of time still was the longest in one single period, then set this as th longest still period
+                // if this amount of time still was the longest in one single period, then set this as the longest still period
                 if (still_time_elapsed > longest_still_time){ 
                     longest_still_time = still_time_elapsed;
                 }
@@ -104,21 +116,26 @@ namespace crash_detection{
         // After data has been calculated and parsed through
 
         compareVectors = states::calculateDown(accelVectorSampleSize); // Gets normalized vector of "down" direction
-        isUpright = config::compareDirections(); // 
+        isUpright = config::compareDirections();
     
         if (stationary){ // after loop if bike is still stationary, make the last time the end still time 
-            lastStillIDX = lastIDX; // 
-            last_still_time = times[lastIDX];
-            still_time_elapsed = ((last_still_time - first_still_time) / 1000000.0f);
-            total_still_time += still_time_elapsed;
+            lastStillIDX = lastIDX; // sets the index of the last still period to the last index visited
+            last_still_time = times[lastIDX]; // sets time to time of last index
+            still_time_elapsed = ((last_still_time - first_still_time) / 1000000.0f); // how much time elapsed in the single continuous still period 
+            total_still_time += still_time_elapsed; // adds still time to running total
 
-            if (still_time_elapsed > longest_still_time){
+            if (still_time_elapsed > longest_still_time){ // updates the longest continuous period of stillness 
                 longest_still_time = still_time_elapsed;
             }
-                still_time_elapsed = -1;  
+            still_time_elapsed = -1; // resets still_time_elapsed to default
         }
         
-        if (isUpright || avg_speed >= (SPEED_THRESHOLD * 1397.0f/3125)){ // Converts from MPH for SPEED_THRESHOLD to m/s
+        /*
+            if bike is upright, or speed forward 2 mph or more, decides no crash
+            else if the bike was not still for 1 second continuously and was not still for a total of 2 secs or more decides no crash
+            everything else is a crash
+        */
+        if (isUpright || avg_speed >= (SPEED_THRESHOLD * 1397.0f/3125)){ // Converts from MPH for SPEED_THRESHOLD to m/s 
             return false;
         }
         else if (longest_still_time < single_stationary_time_limit && total_still_time < total_stationary_time_limit){
