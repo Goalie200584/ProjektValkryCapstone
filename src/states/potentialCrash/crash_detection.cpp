@@ -16,6 +16,7 @@ namespace crash_detection{
         /*
             computes if the bike is still based on gravity calculations, if within a certain acceleration limit, its only gravity acting on the device, no bumps
         */
+        bool bigAccel = !inside_limit(accelValue, accelLowlimit, accelHighLimit);
         if (!bigAccel && gyroValue <= gyroLimit){ 
             return true; // return true; still
         }
