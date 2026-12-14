@@ -7,10 +7,13 @@
 #include "crash_detection.h"
 #include "../setup/state_setup.h"
 #include <BluetoothSerial.h>
-#include <iostream>
-#include <iterator>
 
 namespace potentialCrash{
-    void potentialCrashState(int lastState);
+    /*
+        State after ride, where previous acceleration level was above the threshold limit
+        Collects 5 secs of acceleration and gyro data after the accel threshold
+        Then send this data to detectCrash() function to decide if a crash occurred or not
+    */
+    void potentialCrashState(int lastState); 
 }
 #endif

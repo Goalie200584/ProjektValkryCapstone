@@ -7,9 +7,11 @@
 #include "../potentialCrash/crash_detection.h" 
 #include "../setup/state_setup.h"
 #include <BluetoothSerial.h>
-#include <iostream>
-#include <iterator>
 namespace ride{
-    void rideState(int lastState);
+    /*
+        State that the board is in during a ride
+        detects acceleration above threshold and sends the device off to potentialCrashState()
+    */
+    void rideState(int lastState); // state the device is in, while the user is actively on a trail hence, "ride" state
 }
 #endif

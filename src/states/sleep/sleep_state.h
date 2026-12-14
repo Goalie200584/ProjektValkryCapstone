@@ -7,10 +7,8 @@
 #include "../potentialCrash/crash_detection.h" 
 #include "../setup/state_setup.h"
 #include <BluetoothSerial.h>
-#include <iostream>
-#include <iterator>
 
 namespace sleeps{
-    void sleepState();
+    void sleepState(); // state that puts esp into deepsleep, also the default state
 }
 #endif

@@ -19,7 +19,7 @@ namespace sd_card{
     }
 
     int identify_files(){
-        return;
+        return 0;
     }
 
     void crash_data_to_SD(

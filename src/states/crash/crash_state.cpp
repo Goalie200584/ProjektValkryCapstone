@@ -46,12 +46,19 @@ namespace crash{
             noTone(buzzerPin); // stop buzzing
             isfour_k_hz = false; // mark 4000 hz as not running
             isthree_k_hz= false; // mark 3000 hz as not running
-            SerialBT.println("CRASH"); // sends notification to app that a crash has occurred
-                                       // if phone is not connected the board returns to RIDE and nobody is notified
-                                       // looking to change in future models, maybe using some sort of
-                                       // LTE system, inspiration is "Walter": https://www.youtube.com/watch?v=6QUVzvhEhu4
-            tone(buzzerPin, four_k_hz); // confirmation beep that signal was sent but that doesn't necessarily mean it was received;
-                                        // will be continuing to develop a system to detect this 
+            /*
+                sends notification to app that a crash has occurred
+                if phone is not connected the board returns to RIDE and nobody is notified
+                looking to change in future models, maybe using some sort of
+                LTE system, inspiration is "Walter": https://www.youtube.com/watch?v=6QUVzvhEhu4
+            */
+            SerialBT.println("CRASH");
+            
+            /*
+                confirmation beep that signal was sent but that doesn't necessarily mean it was received;
+                will be continuing to develop a system to give feedback back to board if received
+            */
+            tone(buzzerPin, four_k_hz);
             delay(500); // wait for 500 ms
             noTone(buzzerPin); // stops buzzer
             states::updateState(4, 2); // updates state to ride 
