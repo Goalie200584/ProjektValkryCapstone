@@ -52,10 +52,37 @@ namespace crash_detection{
         int lastIDX = crashIDX - 1; // last recorded sample
         
         /*
+            For Design review and meeting contract purposes only, when the crashlength is calculated, device sends the info to the phone via bluetooth
+            WILL NOT USE PROJEKT VALKRY APP FOR THIS; WILL USE A SEPARATE BLUETOOTH SERIAL APPLICATION NOT CREATED BY ME
+        */
+        if (isConnected){
+            SerialBT.print("Crash was: ");
+            SerialBT.print(crashLength/1000.0f);
+            SerialBT.println(" milli-seconds");
+
+            SerialBT.print("Largest Magnitude of Acceleration was: ");
+            SerialBT.print(largestAccel);
+            SerialBT.println(" milli-g");
+
+            SerialBT.print("and was: ");
+            SerialBT.print(largestAccel - accel_limit);
+            SerialBT.println(" milli-g over the threshold");
+
+            SerialBT.print("Speed after crash was: ");
+            SerialBT.print(avg_speed * 2.23694);
+            SerialBT.println(" MPH");
+
+            
+            
+        }
+
+        /*
             Impact spike must last between 10 and 50 ms (contract spec) 
             if not, decide no crash
         */
+        
         if ((crashLength < 10000) || (crashLength > 50000)){ // crash length in micro-seconds
+            SerialBT.println("No Crash, did not meet minimum length requirement, or was too long");
             return false;
         }
 
@@ -118,6 +145,16 @@ namespace crash_detection{
 
         compareVectors = states::calculateDown(accelVectorSampleSize); // Gets normalized vector of "down" direction
         isUpright = config::compareDirections();
+
+        if (isConnected){
+            SerialBT.print("And ended: ");
+            if (isUpright){
+                SerialBT.println("upright");
+            }
+            else{
+                SerialBT.println("flipped over");
+            }
+        }
     
         if (stationary){ // after loop if bike is still stationary, make the last time the end still time 
             lastStillIDX = lastIDX; // sets the index of the last still period to the last index visited
@@ -136,13 +173,22 @@ namespace crash_detection{
             else if the bike was not still for 1 second continuously and was not still for a total of 2 secs or more decides no crash
             everything else is a crash
         */
-        if (isUpright || avg_speed >= (SPEED_THRESHOLD * 1397.0f/3125)){ // Converts from MPH for SPEED_THRESHOLD to m/s 
+        if (isUpright || avg_speed >= (SPEED_THRESHOLD * 1397.0f/3125)){ // Converts from MPH for SPEED_THRESHOLD to m/s
+            if (isConnected){ 
+                SerialBT.println("No Crash, either ended upright or the speed was above 2 mph");
+            }
             return false;
         }
         else if (longest_still_time < single_stationary_time_limit && total_still_time < total_stationary_time_limit){
+            if (isConnected){
+                SerialBT.println("No Crash, was not still for long enough after the impact");
+            }
             return false; 
         }
         else{
+            if (isConnected){
+                SerialBT.println("Crash occurred");
+            }
             return true;
         }
 
