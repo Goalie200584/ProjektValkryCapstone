@@ -26,7 +26,7 @@
 #define greenBatteryLED 14 // pin for green battery LED
 #define orangeBatteryLED 26 // pin for orange battery LED
 #define redBatteryLED 16 // pin for red battery LED
-#define rideLED 17 // pin for blue ride LED
+#define rideLED 2 // pin for blue ride LED
 #define connLED 27 // pin for red/green connection status LED
 
 #define batteryLevelPin 35 // pin to read the battery voltage from
@@ -36,7 +36,8 @@
 #define deadBattery 3000 // about 3 volts, below this is critical; units - mV (milli-Volts)
 
 #define CS_PIN 5 // chip select for micro SD card breakout board
-#define SENSOR_PWR_PIN 13 // pin that controls the power going to IMU and microSD card
+#define SENSOR_PWR_PIN 18 // For debugging only, was pin 13 before, but 13 is a JTAG opin and 18 is open
+// pin that controls the power going to IMU and microSD card
 
 extern Preferences prefs; // defines instance of Preferences class for holding accel_limit between deepsleeps and full power-off, set by user in app; defaults to 9000 mg
 

@@ -48,6 +48,7 @@ void setup(){
     if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT0){ // if cancel button pushed while esp is in deepsleep
         states::buttonDecision(); // decide which state to go to next, again, default of sleep state 
     }
+    states::updateState(0,2); // for JTAG debugging, starts in ride mode
 }
 
 void loop(){
