@@ -23,7 +23,7 @@
 #define buzzerPin 25 // defines the pin for the piezo buzzer
 #define cancelPin 33 // defines pin for cancel/startride button
 
-#define greenBatteryLED 14 // pin for green battery LED
+#define greenBatteryLED 19 // debug branch only; 14 is JTAG TMS
 #define orangeBatteryLED 26 // pin for orange battery LED
 #define redBatteryLED 16 // pin for red battery LED
 #define rideLED 2 // pin for blue ride LED
